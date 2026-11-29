@@ -1,7 +1,7 @@
 const interopDefault = r => r.default || r || [];
 const styles = {
-  "pages/index.vue": () => import('../build/index-styles.HNZuZaN0.mjs').then(interopDefault),
   "pages/order-success.vue": () => import('../build/order-success-styles.CWWMQsm5.mjs').then(interopDefault),
+  "pages/index.vue": () => import('../build/index-styles.HNZuZaN0.mjs').then(interopDefault),
   "components/CheckBookingModal.vue": () => import('../build/index-styles.HNZuZaN0.mjs').then(interopDefault),
   "../node_modules/nuxt/dist/app/components/error-500.vue": () => import('../build/error-500-styles.BipnMLxW.mjs').then(interopDefault),
   "../node_modules/nuxt/dist/app/components/error-404.vue": () => import('../build/error-404-styles.BF-pIkoo.mjs').then(interopDefault)
