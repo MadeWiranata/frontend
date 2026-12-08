@@ -1,0 +1,1 @@
+import"./D4fideEi.js";var e=globalThis.setInterval;export{e as t};
