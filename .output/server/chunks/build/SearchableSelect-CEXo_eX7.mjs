@@ -1,21 +1,7 @@
-import { t as tryUseNuxtApp, v as vforBound } from '../virtual/entry.mjs';
-import { computed, ref, defineComponent, mergeProps, useSSRContext } from 'vue';
-import { ssrRenderList, ssrRenderAttrs, ssrIncludeBooleanAttr, ssrRenderClass, ssrInterpolate, ssrRenderAttr } from 'vue/server-renderer';
+import { s as ssrRenderList$2 } from './useTheme-DEHf1uIX.mjs';
+import { defineComponent, ref, computed, mergeProps, useSSRContext } from 'vue';
+import { ssrRenderAttrs, ssrIncludeBooleanAttr, ssrRenderClass, ssrInterpolate, ssrRenderAttr } from 'vue/server-renderer';
 
-// node_modules/nuxt/dist/app/components/render-list.js
-function bound(source) {
-	if (typeof source === "number" && source > 1e4 && tryUseNuxtApp()?.ssrContext?.islandContext) return vforBound(source);
-	return source;
-}
-/**
-* `ssrRenderList` from `vue/server-renderer`, with numeric sources clamped to
-* `MAX_VFOR_LENGTH` while rendering a server component or island.
-*
-* @internal
-*/
-function ssrRenderList$2(source, renderItem) {
-	ssrRenderList(bound(source), renderItem);
-}
 // app/components/SearchableSelect.vue?vue&type=script&setup=true&lang.ts
 var SearchableSelect_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "SearchableSelect",
@@ -122,22 +108,6 @@ SearchableSelect_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx
 	return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
 };
 var SearchableSelect_default = Object.assign(SearchableSelect_vue_vue_type_script_setup_true_lang_default, { __name: "SearchableSelect" });
-// app/composables/useTheme.ts
-var currentTheme = ref("light");
-function useTheme() {
-	const applyTheme = (theme) => {
-		currentTheme.value = theme;
-	};
-	const toggleTheme = () => {
-		applyTheme(currentTheme.value === "dark" ? "light" : "dark");
-	};
-	return {
-		theme: computed(() => currentTheme.value),
-		isDark: computed(() => currentTheme.value === "dark"),
-		setTheme: applyTheme,
-		toggleTheme
-	};
-}
 
-export { SearchableSelect_default as S, ssrRenderList$2 as s, useTheme as u };
-//# sourceMappingURL=useTheme-jR-NkPQp.mjs.map
+export { SearchableSelect_default as S };
+//# sourceMappingURL=SearchableSelect-CEXo_eX7.mjs.map

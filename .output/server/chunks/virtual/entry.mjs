@@ -573,7 +573,7 @@ var navigationDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
 });
 // node_modules/nuxt/dist/app/composables/router.js
 /** @since 3.0.0 */
-var useRouter = (() => {
+var useRouter$1 = (() => {
 	return useNuxtApp()?.$router;
 });
 /**
@@ -629,7 +629,7 @@ function encodeForHtmlAttr(value) {
 }
 function navigateTo(to, options) {
 	to ||= "/";
-	const toPath = typeof to === "string" ? to : "path" in to ? resolveRouteObject(to) : useRouter().resolve(to).href;
+	const toPath = typeof to === "string" ? to : "path" in to ? resolveRouteObject(to) : useRouter$1().resolve(to).href;
 	const isExternalHost = isAbsoluteHref(toPath);
 	const isExternal = options?.external || isExternalHost;
 	if (isExternal) {
@@ -641,7 +641,7 @@ function navigateTo(to, options) {
 		});
 	}
 	const inMiddleware = isProcessingMiddleware();
-	const router = useRouter();
+	const router = useRouter$1();
 	const nuxtApp = useNuxtApp();
 	if (nuxtApp.ssrContext) {
 		const fullPath = typeof to === "string" || isExternal ? toPath : router.resolve(to).fullPath || "/";
@@ -846,7 +846,7 @@ function sanitizeTag(tag, fallback) {
 // node_modules/nuxt/dist/pages/runtime/router.options.js
 var router_options_default = { scrollBehavior(to, from, savedPosition) {
 	const nuxtApp = useNuxtApp();
-	const router = useRouter();
+	const router = useRouter$1();
 	const hashScrollBehaviour = router.options?.scrollBehaviorType ?? "auto";
 	if (to.path.replace(/\/$/, "") === from.path.replace(/\/$/, "")) {
 		if (from.hash && !to.hash) return savedPosition ?? {
@@ -957,17 +957,32 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-CYFIiPjw.mjs')
+		component: () => import('../build/admin-pCVPhr1j.mjs')
+	},
+	{
+		name: "faq",
+		path: "/faq",
+		component: () => import('../build/faq-C371jRm2.mjs')
 	},
 	{
 		name: "order-success",
 		path: "/order-success",
-		component: () => import('../build/order-success-D6mHOb65.mjs')
+		component: () => import('../build/order-success-CsOU_ae1.mjs')
+	},
+	{
+		name: "refund-policy",
+		path: "/refund-policy",
+		component: () => import('../build/refund-policy-UYTY4MTS.mjs')
+	},
+	{
+		name: "syarat-ketentuan",
+		path: "/syarat-ketentuan",
+		component: () => import('../build/syarat-ketentuan-DWUxGANy.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-uWyvDMss.mjs')
+		component: () => import('../build/pages-DazTPhfB.mjs')
 	}
 ];
 // node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -3425,5 +3440,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useRuntimeConfig as a, useRoute$1 as b, useAsyncData as c, appDiagnostics as d, useHead as e, useRouter as f, encodeRoutePath as g, isRootedPath as h, isAbsoluteHref as i, useNuxtApp as j, nuxtLinkDefaults as k, entry as l, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
+export { useRuntimeConfig as a, useHead as b, useRoute$1 as c, appDiagnostics as d, useAsyncData as e, useRouter$1 as f, encodeRoutePath as g, isRootedPath as h, isAbsoluteHref as i, useNuxtApp as j, nuxtLinkDefaults as k, entry as l, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
 //# sourceMappingURL=entry.mjs.map

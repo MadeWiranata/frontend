@@ -1,5 +1,5 @@
 import { N as NuxtLink } from './nuxt-link-BZR9fs_n.mjs';
-import { e as useHead } from '../virtual/entry.mjs';
+import { b as useHead } from '../virtual/entry.mjs';
 import { _ as _plugin_vue_export_helper_default } from './_plugin-vue_export-helper-DjkACiAr.mjs';
 import { useSSRContext, mergeProps, withCtx, createTextVNode, toDisplayString } from 'vue';
 import { ssrRenderAttrs, ssrInterpolate, ssrRenderComponent } from 'vue/server-renderer';

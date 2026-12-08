@@ -4165,7 +4165,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "9b5578a0-d497-45cf-ae7f-b11c25bc721b",
+    "buildId": "261bea68-3611-4e3f-bb7f-256c5b679bca",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
@@ -4798,9 +4798,9 @@ const renderSSRHeadOptions = {"omitLineBreaks":true};
 
 const NUXT_PRERENDER_NO_SSR_ROUTES = ["/index.html","/200.html","/404.html"];
 const NUXT_NO_SCRIPTS_PATTERNS = [];
-const NUXT_PAGE_PATTERNS = ["/admin","/order-success","/"];
+const NUXT_PAGE_PATTERNS = ["/admin","/faq","/order-success","/refund-policy","/syarat-ketentuan","/"];
 const NUXT_SSR_STREAMING = false;
-const appHead = {"meta":[{"charset":"utf-8"},{"name":"description","content":"Platform booking paket wisata, snorkeling Manta Bay, tour Nusa Penida & tiket fast boat Sanur terpercaya."},{"name":"viewport","content":"width=device-width, initial-scale=1.0"},{"name":"google-site-verification","content":"6fd_SD8LDiRgmgF99BJJHuIZXTMvxczozn0IKyl3uM4"}],"link":[{"rel":"preconnect","href":"https://fonts.googleapis.com"},{"rel":"preconnect","href":"https://fonts.gstatic.com","crossorigin":""},{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"}],"style":[],"script":[],"noscript":[],"title":"Trip Nusa Penida Explore - Marine Tour & Travel Booking"};
+const appHead = {"meta":[{"charset":"utf-8"},{"name":"description","content":"Platform booking paket wisata, snorkeling Manta Bay, tour Nusa Penida & tiket fast boat Sanur terpercaya."},{"name":"viewport","content":"width=device-width, initial-scale=1.0"},{"name":"google-site-verification","content":"6fd_SD8LDiRgmgF99BJJHuIZXTMvxczozn0IKyl3uM4"},{"name":"google-site-verification","content":"MaINSgSlnPoTp3L-cqHXAnq-Bdg4_DHkBL17R88xYTM"}],"link":[{"rel":"preconnect","href":"https://fonts.googleapis.com"},{"rel":"preconnect","href":"https://fonts.gstatic.com","crossorigin":""},{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"}],"style":[],"script":[],"noscript":[],"title":"Trip Nusa Penida Explore - Marine Tour & Travel Booking"};
 const appRootTag = "div";
 const appRootAttrs = {"id":"__nuxt"};
 const appTeleportTag = "div";
@@ -5089,6 +5089,13 @@ const plugins = [
 ];
 
 const assets = {
+  "/favicon.ico": {
+    "type": "image/vnd.microsoft.icon",
+    "etag": "\"7fe-A0Q68t0xAliRjULP1tdcSMd6YRc\"",
+    "mtime": "2026-11-29T05:22:33.900Z",
+    "size": 2046,
+    "path": "../public/favicon.ico"
+  },
   "/dana-logo.svg": {
     "type": "image/svg+xml",
     "etag": "\"7b5-MV8P5CaMH6ImV/ivr1MxsrL1vms\"",
@@ -5096,12 +5103,12 @@ const assets = {
     "size": 1973,
     "path": "../public/dana-logo.svg"
   },
-  "/robots.txt": {
-    "type": "text/plain; charset=utf-8",
-    "etag": "\"51-qedJ/45rIDptFNPOC8f0Mkl1okA\"",
-    "mtime": "2026-11-23T01:34:29.053Z",
-    "size": 81,
-    "path": "../public/robots.txt"
+  "/googlea7341d54990a9871.html": {
+    "type": "text/html; charset=utf-8",
+    "etag": "\"35-BsQwE4/3jS+0VRmPl7PmSe34WZk\"",
+    "mtime": "2026-12-08T04:05:04.487Z",
+    "size": 53,
+    "path": "../public/googlea7341d54990a9871.html"
   },
   "/favicon.png": {
     "type": "image/png",
@@ -5110,26 +5117,19 @@ const assets = {
     "size": 56528,
     "path": "../public/favicon.png"
   },
+  "/robots.txt": {
+    "type": "text/plain; charset=utf-8",
+    "etag": "\"51-qedJ/45rIDptFNPOC8f0Mkl1okA\"",
+    "mtime": "2026-11-23T01:34:29.053Z",
+    "size": 81,
+    "path": "../public/robots.txt"
+  },
   "/sitemap.xml": {
     "type": "application/xml",
-    "etag": "\"f3-KUPalX19Db8A1IFW3fjEFIsqRU0\"",
-    "mtime": "2026-11-23T01:34:17.645Z",
-    "size": 243,
+    "etag": "\"2a8-q4QjzT28yHOWl5NOwf1AHmUspe0\"",
+    "mtime": "2026-12-08T03:53:55.997Z",
+    "size": 680,
     "path": "../public/sitemap.xml"
-  },
-  "/favicon.ico": {
-    "type": "image/vnd.microsoft.icon",
-    "etag": "\"7fe-A0Q68t0xAliRjULP1tdcSMd6YRc\"",
-    "mtime": "2026-11-29T05:22:33.900Z",
-    "size": 2046,
-    "path": "../public/favicon.ico"
-  },
-  "/logo-trip.png": {
-    "type": "image/png",
-    "etag": "\"dcd0-MyvRrU7HwaNyaE+LlNBJL2kcmts\"",
-    "mtime": "2026-11-29T05:22:33.877Z",
-    "size": 56528,
-    "path": "../public/logo-trip.png"
   },
   "/images/.gitkeep": {
     "type": "text/plain; charset=utf-8",
@@ -5145,26 +5145,19 @@ const assets = {
     "size": 13898,
     "path": "../public/images/avatar-michael.jpg"
   },
+  "/logo-trip.png": {
+    "type": "image/png",
+    "etag": "\"dcd0-MyvRrU7HwaNyaE+LlNBJL2kcmts\"",
+    "mtime": "2026-11-29T05:22:33.877Z",
+    "size": 56528,
+    "path": "../public/logo-trip.png"
+  },
   "/images/avatar-sarah.jpg": {
     "type": "image/jpeg",
     "etag": "\"526e-Uzkta09SRmil+RsguHQpgiRkqLM\"",
     "mtime": "2026-11-08T06:49:53.712Z",
     "size": 21102,
     "path": "../public/images/avatar-sarah.jpg"
-  },
-  "/images/category-snorkeling.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"1bcaf-fW0e21N7dYLHJ7nhcPiJs8Y+u+4\"",
-    "mtime": "2026-11-08T06:49:52.638Z",
-    "size": 113839,
-    "path": "../public/images/category-snorkeling.jpg"
-  },
-  "/images/category-island-tour.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"1ff2f-AU7SDsWgaAEFz2+L6BpngOH+t/w\"",
-    "mtime": "2026-11-08T06:49:52.390Z",
-    "size": 130863,
-    "path": "../public/images/category-island-tour.jpg"
   },
   "/images/avatar-budi.jpg": {
     "type": "image/jpeg",
@@ -5173,19 +5166,19 @@ const assets = {
     "size": 13277,
     "path": "../public/images/avatar-budi.jpg"
   },
-  "/images/category-fast-boat.jpg": {
+  "/images/category-island-tour.jpg": {
     "type": "image/jpeg",
-    "etag": "\"205cc-mZqAjc+/wNzNwZpuTheO1C710W0\"",
-    "mtime": "2026-11-08T06:49:52.131Z",
-    "size": 132556,
-    "path": "../public/images/category-fast-boat.jpg"
+    "etag": "\"1ff2f-AU7SDsWgaAEFz2+L6BpngOH+t/w\"",
+    "mtime": "2026-11-08T06:49:52.390Z",
+    "size": 130863,
+    "path": "../public/images/category-island-tour.jpg"
   },
-  "/images/hero-banner-bali.jpg": {
+  "/images/category-snorkeling.jpg": {
     "type": "image/jpeg",
-    "etag": "\"34521-MG9K7HY0lNWQ0BUTGdisPdl+CrA\"",
-    "mtime": "2026-11-08T06:49:51.953Z",
-    "size": 214305,
-    "path": "../public/images/hero-banner-bali.jpg"
+    "etag": "\"1bcaf-fW0e21N7dYLHJ7nhcPiJs8Y+u+4\"",
+    "mtime": "2026-11-08T06:49:52.638Z",
+    "size": 113839,
+    "path": "../public/images/category-snorkeling.jpg"
   },
   "/images/pngtree-palm-tree-summe-touris-1794124092022-9294.jpg": {
     "type": "image/jpeg",
@@ -5194,12 +5187,12 @@ const assets = {
     "size": 9078,
     "path": "../public/images/pngtree-palm-tree-summe-touris-1794124092022-9294.jpg"
   },
-  "/images/test-upload-sample-1794109043668-7407.png": {
-    "type": "image/png",
-    "etag": "\"46-Sl63FxtY4IpogXIeO0PVpEQZor4\"",
-    "mtime": "2026-11-08T03:37:23.669Z",
-    "size": 70,
-    "path": "../public/images/test-upload-sample-1794109043668-7407.png"
+  "/images/category-fast-boat.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"205cc-mZqAjc+/wNzNwZpuTheO1C710W0\"",
+    "mtime": "2026-11-08T06:49:52.131Z",
+    "size": 132556,
+    "path": "../public/images/category-fast-boat.jpg"
   },
   "/images/pngtree-palm-tree-summe-touris-1794120153903-6571.jpg": {
     "type": "image/jpeg",
@@ -5214,6 +5207,20 @@ const assets = {
     "mtime": "2026-11-08T07:47:51.002Z",
     "size": 9078,
     "path": "../public/images/pngtree-palm-tree-summe-touris-1794124070997-6287.jpg"
+  },
+  "/images/hero-banner-bali.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"34521-MG9K7HY0lNWQ0BUTGdisPdl+CrA\"",
+    "mtime": "2026-11-08T06:49:51.953Z",
+    "size": 214305,
+    "path": "../public/images/hero-banner-bali.jpg"
+  },
+  "/images/test-upload-sample-1794109043668-7407.png": {
+    "type": "image/png",
+    "etag": "\"46-Sl63FxtY4IpogXIeO0PVpEQZor4\"",
+    "mtime": "2026-11-08T03:37:23.669Z",
+    "size": 70,
+    "path": "../public/images/test-upload-sample-1794109043668-7407.png"
   },
   "/images/pngtree-palm-tree-summe-touris-1794127960070-6541.jpg": {
     "type": "image/jpeg",
@@ -5243,13 +5250,6 @@ const assets = {
     "size": 214305,
     "path": "../public/images/tour-manta-bay.jpg"
   },
-  "/images/tour-raja-ampat.jpg": {
-    "type": "image/jpeg",
-    "etag": "\"2a683-ZgKYeT+lwdRwDPctfmUMDwd8rcE\"",
-    "mtime": "2026-11-08T06:49:53.177Z",
-    "size": 173699,
-    "path": "../public/images/tour-raja-ampat.jpg"
-  },
   "/images/chatgpt-image-sep-5-2026-03-07-1794122250434-7374.png": {
     "type": "image/png",
     "etag": "\"1227c6-lZ0qxmt7BSrcmQhz8CyEE/oU28Y\"",
@@ -5264,138 +5264,187 @@ const assets = {
     "size": 1860845,
     "path": "../public/images/image-2-1794272912987-5763.jpg"
   },
+  "/_nuxt/7rOfOF6X.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"16ac-acrra2L7oflGpB2v/E3650FlNjM\"",
+    "mtime": "2026-12-08T04:05:48.714Z",
+    "size": 5804,
+    "path": "../public/_nuxt/7rOfOF6X.js"
+  },
+  "/_nuxt/7MOQ4SBN.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"2b0ce-IOUiZBEyAXLTRURA2NspEs2GzNg\"",
+    "mtime": "2026-12-08T04:05:48.714Z",
+    "size": 176334,
+    "path": "../public/_nuxt/7MOQ4SBN.js"
+  },
+  "/_nuxt/6UBDsJDY.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"17b40-YlDiVSSjqVaBV3BeG+gMvM9+NuY\"",
+    "mtime": "2026-12-08T04:05:48.714Z",
+    "size": 97088,
+    "path": "../public/_nuxt/6UBDsJDY.js"
+  },
+  "/images/tour-raja-ampat.jpg": {
+    "type": "image/jpeg",
+    "etag": "\"2a683-ZgKYeT+lwdRwDPctfmUMDwd8rcE\"",
+    "mtime": "2026-11-08T06:49:53.177Z",
+    "size": 173699,
+    "path": "../public/images/tour-raja-ampat.jpg"
+  },
+  "/_nuxt/B0vWhWxn.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"ffa-cBaNTWmeN9yWiAM29URizGOhjnQ\"",
+    "mtime": "2026-12-08T04:05:48.714Z",
+    "size": 4090,
+    "path": "../public/_nuxt/B0vWhWxn.js"
+  },
   "/_nuxt/BDNMzG2s.js": {
     "type": "text/javascript; charset=utf-8",
     "etag": "\"54-MasMfSk/A98C3Gn9uIOxtFxkWNw\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
+    "mtime": "2026-12-08T04:05:48.718Z",
     "size": 84,
     "path": "../public/_nuxt/BDNMzG2s.js"
   },
-  "/_nuxt/Bc97HB4F.js": {
+  "/_nuxt/B-XClQCL.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"18bf-v/QZxdB+ofj0QlVnIkjiLP1vsKg\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
-    "size": 6335,
-    "path": "../public/_nuxt/Bc97HB4F.js"
+    "etag": "\"44e9-dudLmgkB+oPNiqH+X+W1Dad0sKk\"",
+    "mtime": "2026-12-08T04:05:48.714Z",
+    "size": 17641,
+    "path": "../public/_nuxt/B-XClQCL.js"
   },
-  "/_nuxt/8UV_fm4X.js": {
+  "/_nuxt/BwMl5N4h.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"2ca71-A4pxkBgS0e9mqZ7oPLMNp8pQKUk\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
-    "size": 182897,
-    "path": "../public/_nuxt/8UV_fm4X.js"
+    "etag": "\"16ff-hEZkQC/VhpNYSigFcpVMeZNqZOA\"",
+    "mtime": "2026-12-08T04:05:48.718Z",
+    "size": 5887,
+    "path": "../public/_nuxt/BwMl5N4h.js"
   },
-  "/_nuxt/BhXIDVNq.js": {
+  "/_nuxt/CAIav2pN.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"7a-x/yEGBrmqVOm8Zh2FwQtu8sOnVw\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
-    "size": 122,
-    "path": "../public/_nuxt/BhXIDVNq.js"
+    "etag": "\"9b4b-7oFcQbKT9YT4TXNWiOiUGhNhH9I\"",
+    "mtime": "2026-12-08T04:05:48.718Z",
+    "size": 39755,
+    "path": "../public/_nuxt/CAIav2pN.js"
   },
-  "/_nuxt/BHJNzuC4.js": {
+  "/_nuxt/BGc1VPlm.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"a9a-JiWlKtj33nkqhgnSJdWO6R96+Xs\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
+    "etag": "\"153d-vhXTP1op2pJ4E1rEWA7vn+y5Q74\"",
+    "mtime": "2026-12-08T04:05:48.718Z",
+    "size": 5437,
+    "path": "../public/_nuxt/BGc1VPlm.js"
+  },
+  "/_nuxt/D5RTnoIY.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"a9a-WxW9EC0q2mBzYPwHnzw5YE5tSZA\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
     "size": 2714,
-    "path": "../public/_nuxt/BHJNzuC4.js"
-  },
-  "/_nuxt/Bl7cfExd.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"503e-mMGWB4y3PmKcDDGvrHVP/Rsc7XY\"",
-    "mtime": "2026-11-29T05:23:15.999Z",
-    "size": 20542,
-    "path": "../public/_nuxt/Bl7cfExd.js"
-  },
-  "/_nuxt/BIu_oi0B.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"fdf-MsQ5+ShQLIcv+FeYxKbKMA+EObo\"",
-    "mtime": "2026-11-29T05:23:15.990Z",
-    "size": 4063,
-    "path": "../public/_nuxt/BIu_oi0B.js"
+    "path": "../public/_nuxt/D5RTnoIY.js"
   },
   "/_nuxt/error-404.DpKY_dMl.css": {
     "type": "text/css; charset=utf-8",
     "etag": "\"a8d-ikaaK5LbtZuaZygnIu5mAjYDRiQ\"",
-    "mtime": "2026-11-29T05:23:16.009Z",
+    "mtime": "2026-12-08T04:05:48.727Z",
     "size": 2701,
     "path": "../public/_nuxt/error-404.DpKY_dMl.css"
   },
-  "/_nuxt/CgvOKCJ3.js": {
+  "/_nuxt/CAAHJSQi.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"7f90-ilO6t+uC8dpTc7Yhq9AQ3S0Pzos\"",
-    "mtime": "2026-11-29T05:23:16.003Z",
-    "size": 32656,
-    "path": "../public/_nuxt/CgvOKCJ3.js"
+    "etag": "\"1504c-LsXY9kAy5m1lV4hzOnvhWFLme1U\"",
+    "mtime": "2026-12-08T04:05:48.718Z",
+    "size": 86092,
+    "path": "../public/_nuxt/CAAHJSQi.js"
   },
-  "/_nuxt/Ckpd4QNR.js": {
+  "/_nuxt/DHBxR5jz.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"1cc3a-aqhZWzaSP5jFHZQK6T9WRD6Qp+c\"",
-    "mtime": "2026-11-29T05:23:16.003Z",
-    "size": 117818,
-    "path": "../public/_nuxt/Ckpd4QNR.js"
-  },
-  "/_nuxt/entry.CxTQTsFn.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"1163b-JdKHOBKwSNsyD8MlotMfhzDXRtw\"",
-    "mtime": "2026-11-29T05:23:16.009Z",
-    "size": 71227,
-    "path": "../public/_nuxt/entry.CxTQTsFn.css"
-  },
-  "/_nuxt/pages.DQi0mXom.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"b2-141bNoYiholVbdbv0VVKkziYGoA\"",
-    "mtime": "2026-11-29T05:23:16.011Z",
-    "size": 178,
-    "path": "../public/_nuxt/pages.DQi0mXom.css"
-  },
-  "/_nuxt/DHw0SzVB.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"3a5e0-J2AAZWp1AqkszoahEMicGgLK6Z0\"",
-    "mtime": "2026-11-29T05:23:16.003Z",
-    "size": 239072,
-    "path": "../public/_nuxt/DHw0SzVB.js"
-  },
-  "/_nuxt/order-success.D3Fl7Ph0.css": {
-    "type": "text/css; charset=utf-8",
-    "etag": "\"ae-ASiLyzNnL9c8HftFsqKLUjh/HTY\"",
-    "mtime": "2026-11-29T05:23:16.011Z",
-    "size": 174,
-    "path": "../public/_nuxt/order-success.D3Fl7Ph0.css"
+    "etag": "\"42-6g7rO6FDyHkt99El0qiOETLW2W8\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 66,
+    "path": "../public/_nuxt/DHBxR5jz.js"
   },
   "/_nuxt/error-500.CmR4p1fc.css": {
     "type": "text/css; charset=utf-8",
     "etag": "\"79f-oUFNPOuVEcj5aJV0yQGGzo21VAE\"",
-    "mtime": "2026-11-29T05:23:16.009Z",
+    "mtime": "2026-12-08T04:05:48.727Z",
     "size": 1951,
     "path": "../public/_nuxt/error-500.CmR4p1fc.css"
   },
-  "/_nuxt/oU14EIb2.js": {
+  "/_nuxt/CyPABQvB.js": {
     "type": "text/javascript; charset=utf-8",
-    "etag": "\"14ff4-fARFTo9Zej+l9bTaiXt2yPOcAos\"",
-    "mtime": "2026-11-29T05:23:16.007Z",
-    "size": 86004,
-    "path": "../public/_nuxt/oU14EIb2.js"
+    "etag": "\"503e-XuY/EO4OoGgkrs4vN33rENOGqZE\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 20542,
+    "path": "../public/_nuxt/CyPABQvB.js"
+  },
+  "/_nuxt/entry.CI_K6E0l.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"118d3-CucV4R6YWg11QS+UjcXjY4H78ao\"",
+    "mtime": "2026-12-08T04:05:48.727Z",
+    "size": 71891,
+    "path": "../public/_nuxt/entry.CI_K6E0l.css"
+  },
+  "/_nuxt/pages.DQi0mXom.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"b2-141bNoYiholVbdbv0VVKkziYGoA\"",
+    "mtime": "2026-12-08T04:05:48.730Z",
+    "size": 178,
+    "path": "../public/_nuxt/pages.DQi0mXom.css"
+  },
+  "/_nuxt/Hl5TrQwi.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"1b3d-E0Wbe8U1C1kkGb5LrrQ17o7zODU\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 6973,
+    "path": "../public/_nuxt/Hl5TrQwi.js"
+  },
+  "/_nuxt/order-success.D3Fl7Ph0.css": {
+    "type": "text/css; charset=utf-8",
+    "etag": "\"ae-ASiLyzNnL9c8HftFsqKLUjh/HTY\"",
+    "mtime": "2026-12-08T04:05:48.730Z",
+    "size": 174,
+    "path": "../public/_nuxt/order-success.D3Fl7Ph0.css"
+  },
+  "/_nuxt/RdcI3eXP.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"3a612-nqHaSo0Bse76cUMbrCSjdTjGYkU\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 239122,
+    "path": "../public/_nuxt/RdcI3eXP.js"
+  },
+  "/_nuxt/TQd-7L-d.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"250-ty2/Z+NWqNQ0qhXKbLZE/1UzyIE\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 592,
+    "path": "../public/_nuxt/TQd-7L-d.js"
+  },
+  "/_nuxt/uZo4kH-J.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"3f-Xrvi30z8Z4NTp607xmA2zaeR6yM\"",
+    "mtime": "2026-12-08T04:05:48.727Z",
+    "size": 63,
+    "path": "../public/_nuxt/uZo4kH-J.js"
+  },
+  "/_nuxt/_xIEKV8O.js": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"5676-xXx6xytQY8I4rJ3BoCfr5xXK3/s\"",
+    "mtime": "2026-12-08T04:05:48.722Z",
+    "size": 22134,
+    "path": "../public/_nuxt/_xIEKV8O.js"
   },
   "/_nuxt/builds/latest.json": {
     "type": "application/json",
-    "etag": "\"47-lBxPKg0B3Qxx4ab98h8wR3+qsNQ\"",
-    "mtime": "2026-11-29T05:23:19.991Z",
+    "etag": "\"47-vNBw1fU0uj5Tt4Im6Xdn7xX4Nqc\"",
+    "mtime": "2026-12-08T04:05:50.402Z",
     "size": 71,
     "path": "../public/_nuxt/builds/latest.json"
   },
-  "/_nuxt/H1hhf0Yp.js": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"44ce-PgZkGM+alZpCmEtUM6cPu4gXOto\"",
-    "mtime": "2026-11-29T05:23:16.006Z",
-    "size": 17614,
-    "path": "../public/_nuxt/H1hhf0Yp.js"
-  },
-  "/_nuxt/builds/meta/9b5578a0-d497-45cf-ae7f-b11c25bc721b.json": {
+  "/_nuxt/builds/meta/261bea68-3611-4e3f-bb7f-256c5b679bca.json": {
     "type": "application/json",
-    "etag": "\"58-08AZDkZy7DrZ0qTZaekJS9iric8\"",
-    "mtime": "2026-11-29T05:23:19.997Z",
+    "etag": "\"58-bK8u7Y9j7QePwTDVOG1rlRThy6A\"",
+    "mtime": "2026-12-08T04:05:50.402Z",
     "size": 88,
-    "path": "../public/_nuxt/builds/meta/9b5578a0-d497-45cf-ae7f-b11c25bc721b.json"
+    "path": "../public/_nuxt/builds/meta/261bea68-3611-4e3f-bb7f-256c5b679bca.json"
   }
 };
 

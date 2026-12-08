@@ -1,4 +1,4 @@
-import { f as useRouter, i as isAbsoluteHref, g as encodeRoutePath, s as sanitizeAnchorHref, r as resolveRouteObject, h as isRootedPath, n as navigateTo, a as useRuntimeConfig, j as useNuxtApp, k as nuxtLinkDefaults } from '../virtual/entry.mjs';
+import { f as useRouter$1, i as isAbsoluteHref, g as encodeRoutePath, s as sanitizeAnchorHref, r as resolveRouteObject, h as isRootedPath, n as navigateTo, a as useRuntimeConfig, j as useNuxtApp, k as nuxtLinkDefaults } from '../virtual/entry.mjs';
 import { defineComponent, resolveComponent, shallowRef, h, unref, computed } from 'vue';
 import { y as joinURL, J as parseQuery, K as hasProtocol, L as withTrailingSlash, M as withoutTrailingSlash } from '../_/nitro.mjs';
 
@@ -27,7 +27,7 @@ function defineNuxtLink(options) {
 	* which it never reads.
 	*/
 	function useLinkTarget(props) {
-		const router = useRouter();
+		const router = useRouter$1();
 		const config = /* @__PURE__ */ useRuntimeConfig();
 		const rootedHref = router.options?.history?.createHref ?? ((path) => joinURL(config.app.baseURL, path));
 		const hasTarget = computed(() => !!unref(props.target) && unref(props.target) !== "_self");
@@ -77,7 +77,7 @@ function defineNuxtLink(options) {
 		};
 	}
 	function useNuxtLink(props) {
-		const router = useRouter();
+		const router = useRouter$1();
 		const target = useLinkTarget(props);
 		const builtinRouterLink = resolveComponent("RouterLink");
 		const useBuiltinLink = builtinRouterLink && typeof builtinRouterLink !== "string" ? builtinRouterLink.useLink : void 0;
@@ -221,7 +221,7 @@ function defineNuxtLink(options) {
 		},
 		useLink: useNuxtLink,
 		setup(props, { slots }) {
-			const router = useRouter();
+			const router = useRouter$1();
 			{
 				const rawTo = props.to || props.href || "";
 				if (!(props.external || typeof rawTo === "string" && (rawTo === "" || isAbsoluteHref(rawTo))) && !isHashLinkWithoutHashMode(rawTo) && (!props.target || props.target === "_self")) {
