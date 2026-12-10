@@ -1,4 +1,4 @@
-import { f as useRouter$1, i as isAbsoluteHref, g as encodeRoutePath, s as sanitizeAnchorHref, r as resolveRouteObject, h as isRootedPath, n as navigateTo, a as useRuntimeConfig, j as useNuxtApp, k as nuxtLinkDefaults } from '../virtual/entry.mjs';
+import { f as useRouter$1, i as isAbsoluteHref, g as encodeRoutePath, s as sanitizeAnchorHref, r as resolveRouteObject, h as isRootedPath, n as navigateTo, e as useRuntimeConfig, j as useNuxtApp, k as nuxtLinkDefaults } from '../virtual/entry.mjs';
 import { defineComponent, resolveComponent, shallowRef, h, unref, computed } from 'vue';
 import { y as joinURL, J as parseQuery, K as hasProtocol, L as withTrailingSlash, M as withoutTrailingSlash } from '../_/nitro.mjs';
 

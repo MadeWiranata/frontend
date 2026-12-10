@@ -1,8 +1,8 @@
 import { N as NuxtLink } from './nuxt-link-BZR9fs_n.mjs';
-import { u as useWisataApi, a as useRuntimeConfig } from '../virtual/entry.mjs';
+import { T as TurnstileWidget_default, S as SearchableSelect_default } from './SearchableSelect-DrM5424a.mjs';
 import { u as useTheme, s as ssrRenderList$2 } from './useTheme-DEHf1uIX.mjs';
 import { _ as _virtual_public__2Fdana_logo_default } from './_virtual_public-BP4r-XaF.mjs';
-import { S as SearchableSelect_default } from './SearchableSelect-CEXo_eX7.mjs';
+import { u as useWisataApi } from '../virtual/entry.mjs';
 import { defineComponent, ref, computed, watch, mergeProps, withCtx, unref, createVNode, toDisplayString, useSSRContext } from 'vue';
 import { ssrRenderAttrs, ssrRenderComponent, ssrRenderAttr, ssrInterpolate, ssrIncludeBooleanAttr, ssrLooseContain, ssrLooseEqual, ssrRenderClass, ssrRenderStyle, ssrRenderDynamicModel } from 'vue/server-renderer';
 import '../_/nitro.mjs';
@@ -17,71 +17,15 @@ import 'node:fs';
 import 'node:path';
 import 'node:crypto';
 import 'node:url';
-import 'nostics';
-import 'nostics/formatters/ansi';
 import '../routes/renderer.mjs';
+import 'nostics';
 import 'vue-bundle-renderer/runtime';
 import 'devalue';
+import 'nostics/formatters/ansi';
 import 'vue-router';
 import 'unhead/utils';
 import 'axios';
 
-// app/components/TurnstileWidget.vue?vue&type=script&setup=true&lang.ts
-var TurnstileWidget_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
-	__name: "TurnstileWidget",
-	__ssrInlineRender: true,
-	props: {
-		modelValue: { default: "" },
-		action: { default: "login" },
-		theme: { default: "auto" },
-		size: { default: "normal" }
-	},
-	emits: [
-		"update:modelValue",
-		"success",
-		"error",
-		"expired"
-	],
-	setup(__props, { expose: __expose, emit: __emit }) {
-		const emit = __emit;
-		ref(null);
-		const loading = ref(true);
-		const widgetRendered = ref(false);
-		const statusMsg = ref("");
-		useRuntimeConfig().public?.turnstileSiteKey;
-		const reset = () => {
-			if ((void 0).turnstile && false);
-			emit("update:modelValue", "");
-		};
-		const useTestToken = () => {
-			const testToken = "1x00000000000000000000AA";
-			emit("update:modelValue", testToken);
-			emit("success", testToken);
-			loading.value = false;
-		};
-		__expose({
-			reset,
-			useTestToken
-		});
-		return (_ctx, _push, _parent, _attrs) => {
-			_push(`<div${ssrRenderAttrs(mergeProps({ class: "turnstile-container my-3 flex flex-col items-center justify-center" }, _attrs))}><div class="min-h-[65px] flex items-center justify-center">`);
-			if (loading.value && !widgetRendered.value) _push(`<div class="flex items-center space-x-2 text-xs text-slate-400 py-2"><svg class="animate-spin h-4 w-4 text-teal-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Memuat verifikasi keamanan (Anti-Bot)...</span></div>`);
-			else _push(`<!---->`);
-			_push(`</div>`);
-			if (statusMsg.value) _push(`<div class="mt-1 text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-1"><span>${ssrInterpolate(statusMsg.value)}</span></div>`);
-			else _push(`<!---->`);
-			_push(`</div>`);
-		};
-	}
-});
-// app/components/TurnstileWidget.vue
-var _sfc_setup$1 = TurnstileWidget_vue_vue_type_script_setup_true_lang_default.setup;
-TurnstileWidget_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
-	const ssrContext = useSSRContext();
-	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/TurnstileWidget.vue");
-	return _sfc_setup$1 ? _sfc_setup$1(props, ctx) : void 0;
-};
-var TurnstileWidget_default = Object.assign(TurnstileWidget_vue_vue_type_script_setup_true_lang_default, { __name: "TurnstileWidget" });
 // app/pages/admin/index.vue?vue&type=script&setup=true&lang.ts
 var index_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "index",
@@ -1355,4 +1299,4 @@ index_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 var admin_default = index_vue_vue_type_script_setup_true_lang_default;
 
 export { admin_default as default };
-//# sourceMappingURL=admin-pCVPhr1j.mjs.map
+//# sourceMappingURL=admin-BSG82TTn.mjs.map

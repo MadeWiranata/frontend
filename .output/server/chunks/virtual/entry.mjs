@@ -957,7 +957,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-pCVPhr1j.mjs')
+		component: () => import('../build/admin-BSG82TTn.mjs')
 	},
 	{
 		name: "faq",
@@ -982,7 +982,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-DazTPhfB.mjs')
+		component: () => import('../build/pages-CV-450i5.mjs')
 	}
 ];
 // node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -2206,25 +2206,34 @@ function useWisataApi() {
 			}
 		};
 	};
-	const checkBooking = async (bookingCode) => {
+	const checkBooking = async (bookingCode, opts) => {
+		const cleanCode = bookingCode.trim().toUpperCase();
 		try {
-			const res = await apiClient.get(`/bookings/${encodeURIComponent(bookingCode.trim())}`);
+			if (opts?.strict || opts?.turnstileToken) {
+				const res = await apiClient.post("/bookings/check", {
+					bookingCode: cleanCode,
+					phoneOrEmail: opts?.phoneOrEmail?.trim(),
+					turnstileToken: opts?.turnstileToken || ""
+				});
+				return (res.data?.data !== void 0 ? res.data.data : res.data) || null;
+			}
+			const params = {};
+			if (opts?.phoneOrEmail?.trim()) params.phoneOrEmail = opts.phoneOrEmail.trim();
+			const res = await apiClient.get(`/bookings/check/${encodeURIComponent(cleanCode)}`, { params });
 			return (res.data?.data !== void 0 ? res.data.data : res.data) || null;
 		} catch (err) {
+			if (opts?.strict || opts?.turnstileToken) throw new Error(parseErrorMessage(err) || "Kode booking atau email/no. HP tidak cocok.");
 			return null;
 		}
 	};
 	const confirmPayment = async (bookingCode, payload) => {
 		try {
-			const res = await apiClient.post(`/bookings/${encodeURIComponent(bookingCode.trim())}/confirm-payment`, {
-				...payload,
-				turnstileToken: "1x00000000000000000000AA"
-			});
+			const res = await apiClient.post(`/bookings/confirm/${encodeURIComponent(bookingCode.trim())}`, { ...payload });
 			return res.data?.data !== void 0 ? res.data.data : res.data;
 		} catch (err) {
 			return {
-				success: true,
-				message: "Bukti pembayaran berhasil disimpan."
+				success: false,
+				message: parseErrorMessage(err) || "Gagal mengirim konfirmasi pembayaran."
 			};
 		}
 	};
@@ -3440,5 +3449,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useRuntimeConfig as a, useHead as b, useRoute$1 as c, appDiagnostics as d, useAsyncData as e, useRouter$1 as f, encodeRoutePath as g, isRootedPath as h, isAbsoluteHref as i, useNuxtApp as j, nuxtLinkDefaults as k, entry as l, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
+export { useHead as a, useRoute$1 as b, appDiagnostics as c, useAsyncData as d, useRuntimeConfig as e, useRouter$1 as f, encodeRoutePath as g, isRootedPath as h, isAbsoluteHref as i, useNuxtApp as j, nuxtLinkDefaults as k, entry as l, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
 //# sourceMappingURL=entry.mjs.map

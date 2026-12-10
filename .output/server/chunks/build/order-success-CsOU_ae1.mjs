@@ -1,5 +1,5 @@
 import { N as NuxtLink } from './nuxt-link-BZR9fs_n.mjs';
-import { c as useRoute$1, u as useWisataApi } from '../virtual/entry.mjs';
+import { b as useRoute$1, u as useWisataApi } from '../virtual/entry.mjs';
 import { _ as _virtual_public__2Fdana_logo_default } from './_virtual_public-BP4r-XaF.mjs';
 import { u as useLanguage } from './useLanguage-CoSwGzMA.mjs';
 import { _ as _plugin_vue_export_helper_default } from './_plugin-vue_export-helper-DjkACiAr.mjs';

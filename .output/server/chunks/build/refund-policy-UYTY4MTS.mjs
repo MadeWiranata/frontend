@@ -1,6 +1,6 @@
 import { N as Navbar_default, F as FooterSection_default } from './FooterSection-CzlPIFf6.mjs';
 import { N as NuxtLink } from './nuxt-link-BZR9fs_n.mjs';
-import { u as useWisataApi, b as useHead } from '../virtual/entry.mjs';
+import { u as useWisataApi, a as useHead } from '../virtual/entry.mjs';
 import { defineComponent, ref, computed, mergeProps, withCtx, createVNode, useSSRContext } from 'vue';
 import { useRouter } from 'vue-router';
 import { ssrRenderAttrs, ssrRenderComponent, ssrInterpolate, ssrRenderAttr } from 'vue/server-renderer';
