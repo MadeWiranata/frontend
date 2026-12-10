@@ -1,0 +1,1 @@
+import{o as e}from"#entry";var t=e(`/dana-logo.svg`);export{t};

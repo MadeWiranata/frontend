@@ -957,32 +957,32 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-cKVWI2Dn.mjs')
+		component: () => import('../build/admin-ur-48dl2.mjs')
 	},
 	{
 		name: "faq",
 		path: "/faq",
-		component: () => import('../build/faq-BWxr3DcB.mjs')
+		component: () => import('../build/faq-BNwW_MaU.mjs')
 	},
 	{
 		name: "order-success",
 		path: "/order-success",
-		component: () => import('../build/order-success-CsOU_ae1.mjs')
+		component: () => import('../build/order-success-D_7SzTYc.mjs')
 	},
 	{
 		name: "refund-policy",
 		path: "/refund-policy",
-		component: () => import('../build/refund-policy-DzNB_M53.mjs')
+		component: () => import('../build/refund-policy-CzXizAei.mjs')
 	},
 	{
 		name: "syarat-ketentuan",
 		path: "/syarat-ketentuan",
-		component: () => import('../build/syarat-ketentuan-95SnsJg3.mjs')
+		component: () => import('../build/syarat-ketentuan-C65kE4T4.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-CV-450i5.mjs')
+		component: () => import('../build/pages-GQjqZzVz.mjs')
 	}
 ];
 // node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -1770,6 +1770,714 @@ function useState(...args) {
 	}
 	return state;
 }
+// app/composables/useLanguage.ts
+var currentLocale = ref("id");
+var entityTranslations = ref({
+	tours: {},
+	categories: {},
+	destinations: {},
+	durations: {},
+	promos: {}
+});
+var setEntityTranslationsFromProfile = (profile) => {
+	if (!profile?.entityTranslations) return;
+	try {
+		const parsed = typeof profile.entityTranslations === "string" ? JSON.parse(profile.entityTranslations) : profile.entityTranslations;
+		if (parsed && typeof parsed === "object") entityTranslations.value = {
+			tours: parsed.tours || {},
+			categories: parsed.categories || {},
+			destinations: parsed.destinations || {},
+			durations: parsed.durations || {},
+			promos: parsed.promos || {}
+		};
+	} catch {}
+};
+var translations = {
+	id: {
+		nav: {
+			brand: "Trip Nusa Penida Explore",
+			subtitle: "Tour & Snorkeling",
+			home: "Beranda",
+			tours: "Paket Wisata",
+			categories: "Kategori",
+			destinations: "Destinasi",
+			checkBooking: "Cek Pesanan",
+			testimonials: "Testimoni",
+			promo: "Promo Spesial",
+			bookNow: "Pesan Sekarang",
+			language: "Bahasa",
+			theme: "Tema",
+			dark: "Mode Gelap",
+			light: "Mode Terang"
+		},
+		hero: {
+			badge: "✨ Penjelajahan Bahari Bali & Nusa Penida Terbaik",
+			title1: "Jelajahi Pesona",
+			titleHighlight: "Bawah Laut & Surga Bahari",
+			title2: "Bersama Pemandu Berpengalaman",
+			subtitle: "Rasakan sensasi berenang bersama Ikan Manta raksasa, snorkeling terumbu karang eksotis, dan nikmati penyeberangan kapal cepat Sanur - Nusa Penida.",
+			searchPlaceholder: "Cari paket wisata atau aktivitas...",
+			allCategories: "Semua Kategori",
+			allDestinations: "Semua Destinasi",
+			searchButton: "Cari Wisata",
+			statGuests: "Wisatawan Puas",
+			statRating: "Rating Ulasan",
+			statGuides: "Pemandu Lisensi",
+			statInstant: "Konfirmasi Cepat"
+		},
+		categories: {
+			title: "Kategori Aktivitas Pilihan",
+			subtitle: "Temukan berbagai pilihan petualangan laut dan wisata darat terbaik sesuai keinginan Anda",
+			viewAll: "Lihat Semua Kategori",
+			allTours: "Semua Paket"
+		},
+		tours: {
+			title: "Paket Wisata & Tour Unggulan",
+			subtitle: "Pilihan tur paling favorit dengan fasilitas terlengkap dan harga terbaik tanpa biaya tersembunyi",
+			bestSellerBadge: "Paling Laris",
+			promoBadge: "Hemat Spesial",
+			perPerson: "/ orang",
+			childPrice: "Anak: ",
+			included: "Termasuk",
+			viewDetail: "Lihat Detail",
+			bookNow: "Pesan Trip",
+			reviews: "ulasan",
+			noTours: "Tidak ada paket wisata yang cocok dengan filter yang dipilih.",
+			resetFilter: "Reset Filter",
+			filterTitle: "Filter Pencarian",
+			sortBy: "Urutkan:",
+			popular: "Terpopuler",
+			priceLow: "Harga: Termurah",
+			priceHigh: "Harga: Tertinggi",
+			ratingHigh: "Rating Tertinggi"
+		},
+		tourDetail: {
+			back: "Kembali ke Katalog",
+			itinerary: "Rencana Perjalanan (Itinerary)",
+			includes: "Fasilitas Termasuk",
+			excludes: "Tidak Termasuk",
+			meetingPoint: "Titik Kumpul & Lokasi",
+			gallery: "Galeri Foto",
+			pricingInfo: "Rincian Tarif",
+			adultRate: "Dewasa",
+			childRate: "Anak-anak (3-10 th)",
+			instantConfirm: "Konfirmasi Instan",
+			freeCancel: "Dukungan CS 24/7",
+			safePayment: "Pembayaran Aman"
+		},
+		bookingModal: {
+			title: "Formulir Pemesanan Wisata",
+			subtitle: "Isi rincian reservasi Anda tanpa perlu registrasi atau login",
+			step1: "1. Rincian Pemesan",
+			step2: "2. Tanggal & Peserta",
+			step3: "3. Kode Promo & Metode Pembayaran",
+			fullName: "Nama Lengkap Pemesan",
+			fullNamePlaceholder: "Contoh: Budi Santoso",
+			email: "Alamat Email Aktif",
+			emailPlaceholder: "budi@example.com",
+			phone: "Nomor WhatsApp / HP",
+			phonePlaceholder: "081234567890",
+			tripDate: "Tanggal Keberangkatan Trip",
+			adults: "Jumlah Dewasa",
+			children: "Jumlah Anak (3-10 th)",
+			specialRequests: "Catatan Khusus (Opsional)",
+			specialRequestsPlaceholder: "Contoh: Permintaan makanan vegetarian, jemputan hotel, dll.",
+			paymentMethod: "Metode Pembayaran",
+			danaGapura: "DANA Gapura (E-Wallet & QRIS Otomatis)",
+			promoCode: "Kode Promo Diskon",
+			applyPromo: "Gunakan Kode",
+			promoApplied: "Kode promo berhasil digunakan!",
+			promoInvalid: "Kode promo tidak valid atau kedaluwarsa.",
+			priceSummary: "Ringkasan Biaya",
+			subtotal: "Subtotal Tiket",
+			discount: "Potongan Diskon Promo",
+			totalAmount: "Total Pembayaran",
+			submitting: "Menyimpan Pemesanan ke Database...",
+			payNow: "Bayar Sekarang",
+			submitBooking: "Bayar Sekarang",
+			secureNote: "Transaksi diproteksi enkripsi Cloudflare & DANA Gateway"
+		},
+		bookingSuccess: {
+			title: "Pesanan Berhasil Disimpan!",
+			subtitle: "Kode Booking Anda telah terdaftar di database sistem. Selesaikan pembayaran dengan DANA Gapura:",
+			bookingCode: "Kode Booking Anda",
+			copyCode: "Salin Kode",
+			copied: "Tersalin ke Clipboard!",
+			danaTitle: "Pembayaran DANA Enterprise (Gapura API)",
+			danaSubtitle: "Bayar instan menggunakan Saldo DANA atau scan QRIS Gapura:",
+			totalTagihan: "Total Tagihan",
+			payWithDanaBtn: "Bayar Sekarang dengan DANA Gapura",
+			processingPayment: "Menghubungkan ke DANA Gapura...",
+			paymentSuccessMsg: "✓ Pembayaran Berhasil Terverifikasi! Status Tiket: LUNAS (PAID).",
+			checkStatusBtn: "Lihat Tiket & Status Booking",
+			closeBtn: "Tutup & Kembali"
+		},
+		checkBooking: {
+			modalTitle: "Riwayat Transaksi & Pelacakan Tiket",
+			modalSubtitle: "Portal Enterprise Status Pembayaran DANA Gapura & E-Tiket Resmi",
+			tabHistory: "Riwayat Transaksi",
+			tabSearch: "Cari Kode Booking",
+			deviceNotice: "Menampilkan pesanan yang tercatat di perangkat Anda:",
+			refreshStatus: "Segarkan Status",
+			noHistoryTitle: "Belum Ada Riwayat Transaksi",
+			noHistoryDesc: "Pesanan yang Anda buat di perangkat ini akan otomatis tersimpan di sini.",
+			exploreTours: "Eksplorasi Paket Wisata Sekarang →",
+			searchLabel: "Masukkan Kode Booking Reservasi:",
+			placeholder: "Contoh: BK-20261108-XXXX",
+			searchBtn: "Cari Tiket",
+			searching: "Mencari...",
+			notFound: "Kode booking tidak ditemukan di database. Pastikan kode yang Anda masukkan benar.",
+			backToList: "Kembali ke Riwayat",
+			refreshRealtime: "Perbarui Status Real-Time",
+			waitingPayment: "Menunggu Pembayaran DANA Gapura",
+			timeRemaining: "Batas Waktu Pembayaran:",
+			totalBill: "Total Tagihan:",
+			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi DANA sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
+			continuePayment: "Lanjutkan Pembayaran via DANA Gateway →",
+			simulateCheck: "Saya Sudah Membayar (Cek Verifikasi Otomatis)",
+			checking: "Memeriksa...",
+			paidVerified: "Pembayaran Terverifikasi Lunas",
+			paidSuccessTitle: "Transaksi Pembayaran Sukses!",
+			invoiceSentNotice: "Invoice resmi telah dikirim ke alamat email Anda:",
+			invoiceExplain: "Bukti pembayaran dan e-tiket resmi telah kami kirimkan ke kotak masuk Anda. E-tiket ini sah untuk ditunjukkan kepada petugas saat boarding di pelabuhan / titik temu.",
+			printInvoice: "Cetak / Unduh Invoice E-Tiket",
+			whatsappCs: "WhatsApp CS",
+			cancelledTitle: "Transaksi Dibatalkan",
+			failedTitle: "Pembayaran Gagal / Kadaluarsa",
+			statusNoticeLabel: "Keterangan Status:",
+			expiredNotice: "Pembayaran Gagal. Waktu pembayaran telah habis (kadaluarsa) dan pesanan telah dibatalkan otomatis oleh sistem.",
+			expiredExplain: "Batas waktu penyelesaian transaksi 30 menit telah berakhir. Slot kuota paket wisata ini telah dikembalikan ke sistem umum. Anda dapat melakukan pemesanan ulang kapan saja.",
+			rebookBtn: "Pesan Ulang Paket Wisata Ini Sekarang →",
+			bookingCodeOfficial: "Kode Reservasi Resmi",
+			paymentMethodLabel: "Metode Pembayaran",
+			qrBoardingPass: "QR Boarding Pass",
+			scanAtHarbor: "Scan di Pelabuhan / Lokasi",
+			tourPackage: "Paket Wisata:",
+			customerName: "Nama Pemesan:",
+			customerEmail: "Email Pemesan:",
+			tripDate: "Tanggal Wisata:",
+			paxCount: "Jumlah Peserta:",
+			subtotalLabel: "Subtotal Tiket Wisata",
+			discountLabel: "Diskon Promo",
+			totalPaidLabel: "Total Pembayaran (Lunas)",
+			statusPaid: "LUNAS (DANA)",
+			statusFailed: "GAGAL / KADALUARSA",
+			statusWaiting: "MENUNGGU BAYAR",
+			adults: "Dewasa",
+			children: "Anak",
+			copied: "Tersalin ✓",
+			copy: "Salin",
+			seeDetail: "Detail →",
+			viewETicket: "Lihat E-Tiket & Invoice",
+			rebookShort: "Pesan Ulang",
+			remainingTime: "Sisa Waktu:",
+			invoiceSentEmail: "Invoice terkirim ke email",
+			sessionExpired: "Sesi bayar habis",
+			notesLabel: "Catatan:"
+		},
+		orderSuccess: {
+			backHome: "Kembali ke Beranda",
+			verifying: "Memverifikasi status transaksi DANA Gapura...",
+			paidBadge: "Pembayaran Terverifikasi Lunas",
+			paidTitle: "Transaksi Pembayaran Sukses!",
+			invoiceConfirm: "Konfirmasi Pengiriman Invoice Resmi:",
+			invoiceNotice: "Pembayaran sukses dan invoice sudah dikirim ke alamat email Anda: {email}.",
+			invoiceDesc: "E-Tiket resmi telah diterbitkan secara otomatis dan valid untuk ditunjukkan kepada petugas boarding pelabuhan / tour guide pada hari keberangkatan.",
+			printInvoice: "Cetak / Unduh Invoice E-Tiket",
+			whatsappCs: "WhatsApp CS",
+			waitingBadge: "Menunggu Pembayaran DANA Gapura",
+			waitingTitle: "Selesaikan Pembayaran Anda",
+			timeRemaining: "Batas Waktu Pembayaran:",
+			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi DANA sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
+			resumePayment: "Lanjutkan Pembayaran via DANA Gateway →",
+			simulateCheck: "Saya Sudah Membayar (Cek Verifikasi Otomatis)",
+			checking: "Memeriksa...",
+			expiredBadge: "Transaksi Dibatalkan",
+			expiredTitle: "Pembayaran Gagal / Kadaluarsa",
+			statusDetail: "Keterangan Status:",
+			expiredNotice: "Pembayaran Gagal. Waktu pembayaran telah habis (kadaluarsa) dan pesanan telah dibatalkan otomatis oleh sistem.",
+			expiredDesc: "Batas waktu penyelesaian transaksi 30 menit telah berakhir. Slot kuota paket wisata ini telah dikembalikan ke sistem umum. Anda dapat melakukan pemesanan ulang kapan saja dengan menekan tombol di bawah.",
+			rebookBtn: "Pesan Ulang Paket Wisata Ini Sekarang →",
+			bookingDetails: "Rincian Pesanan & E-Tiket",
+			bookingCode: "Kode Reservasi Resmi",
+			paymentMethod: "Metode Pembayaran",
+			qrTitle: "QR Boarding Pass",
+			scanNotice: "Scan di Pelabuhan / Lokasi",
+			tourTitle: "Paket Wisata:",
+			guestName: "Nama Pemesan:",
+			guestEmail: "Email Pemesan:",
+			tourDate: "Tanggal Wisata:",
+			guestCount: "Jumlah Peserta:",
+			subtotal: "Subtotal Tiket Wisata",
+			discount: "Diskon Promo",
+			totalPaid: "Total Pembayaran",
+			adults: "Dewasa",
+			children: "Anak"
+		},
+		promos: {
+			title: "Promo & Diskon Terkini",
+			subtitle: "Gunakan kode promo berikut saat checkout untuk menikmati potongan harga menarik",
+			copyCoupon: "Salin Kupon",
+			validUntil: "Berlaku s/d",
+			minSpend: "Min. transaksi"
+		},
+		testimonials: {
+			title: "Apa Kata Para Wisatawan?",
+			subtitle: "Ulasan asli dari wisatawan yang telah merasakan serunya menjelajah bersama kami",
+			writeReview: "Tulis Ulasan Anda",
+			verifiedTrip: "Wisatawan Terverifikasi",
+			formTitle: "Kirim Ulasan & Pengalaman Anda",
+			name: "Nama Lengkap Anda",
+			email: "Alamat Email Pemesan",
+			rating: "Beri Rating Bintang",
+			tourName: "Paket Wisata yang Diikuti",
+			comment: "Ulasan / Cerita Anda",
+			submitReview: "Kirim Ulasan",
+			reviewSuccess: "Terima kasih! Ulasan Anda telah berhasil disimpan dan dipublikasikan."
+		},
+		footer: {
+			desc: "Platform reservasi wisata bahari, snorkeling Nusa Penida, tour pulau terpercaya, dan tiket fast boat tercepat di Bali.",
+			quickLinks: "Navigasi Cepat",
+			destinations: "Destinasi Populer",
+			support: "Bantuan & Layanan",
+			terms: "Syarat & Ketentuan",
+			privacy: "Kebijakan Privasi",
+			contactTitle: "Hubungi Kami",
+			address: "Jl. Hang Tuah No. 45, Pelabuhan Sanur, Denpasar Selatan, Bali 80227",
+			phone: "+62 812-3456-7890",
+			email: "info@tripnusapenidaexplore.my.id",
+			paymentPartners: "Didukung oleh DANA Gapura SaaS Payment Gateway",
+			copyright: "Hak Cipta Dilindungi Undang-Undang.",
+			refundPolicy: "Refund Policy",
+			faq: "FAQ",
+			operatingHoursDefault: "Buka Setiap Hari (06:00 - 21:00 WITA)"
+		},
+		extra: {
+			popularDestinationBadge: "Destinasi Terfavorit",
+			featuredLoading: "Memuat paket unggulan...",
+			popularTourism: "Wisata Terpopuler",
+			featuredPackagesBadge: "✨ Paket Wisata Pilihan",
+			activeFilters: "Filter Aktif:",
+			destinationLabel: "Destinasi:",
+			categoryLabel: "Kategori:",
+			searchLabel: "Pencarian:",
+			loadingTours: "Memuat daftar paket wisata...",
+			startingFrom: "Mulai dari",
+			noToursTitle: "Belum ada paket wisata yang tersedia",
+			noToursDesc: "Silakan cek kembali beberapa saat lagi atau hubungi layanan pelanggan kami.",
+			reloadBtn: "Muat Ulang",
+			aboutPackage: "Tentang Paket Wisata",
+			defaultIncludes: "Fasilitas standar, asuransi, dan pemandu berpengalaman",
+			defaultExcludes: "Pengeluaran pribadi wisatawan",
+			pricePerPersonLabel: "Harga Paket / Peserta",
+			personUnit: "orang",
+			netPrice: "Harga Bersih",
+			activeCouponsBadge: "🎁 Kupon Diskon Aktif",
+			specificPackages: "Khusus Paket:",
+			validAllPackages: "Berlaku untuk semua paket wisata",
+			copiedShort: "✓ Tersalin",
+			testimonialsBadge: "⭐ Testimoni Wisatawan",
+			closeForm: "Tutup Formulir",
+			verifiedReviewBadge: "🛡️ Ulasan Terverifikasi",
+			noReviewsYet: "Belum ada ulasan yang dipublikasikan.",
+			beFirstReview: "Jadilah yang pertama menulis ulasan",
+			verifyContactLabel: "Email atau 4 Digit Terakhir No. HP/WA Pemesan",
+			verifyContactPlaceholder: "contoh: nama@email.com atau 8184",
+			verifyContactHint: "🔒 Verifikasi ganda untuk melindungi data pribadi & e-tiket Anda.",
+			backHome: "Kembali ke Beranda",
+			termsBadge: "📜 Ketentuan Layanan",
+			termsTitle: "Syarat & Ketentuan",
+			termsSubtitle: "Berlaku untuk seluruh pemesanan paket wisata dan tiket fast boat melalui",
+			refundBadge: "💳 Kebijakan Refund & Reschedule",
+			refundTitle: "Refund Policy",
+			refundSubtitle: "Kebijakan pengembalian dana dan perubahan tanggal keberangkatan di",
+			refundMainHeading: "Kebijakan Pengembalian Dana (No Refund)",
+			rescheduleEmailLabel: "Email Konfirmasi Perubahan Tanggal (Reschedule)",
+			sendRescheduleEmail: "✉️ Kirim Email Reschedule",
+			faqBadge: "❓ Bantuan & Informasi",
+			faqTitle: "Frequently Asked Questions (FAQ)",
+			faqSubtitle: "Pertanyaan yang paling sering diajukan seputar pemesanan paket wisata & kebijakan di",
+			moreQuestionsTitle: "Masih ada pertanyaan lain?",
+			moreQuestionsDesc: "Hubungi tim kami melalui email",
+			orOfficialWa: "atau WhatsApp resmi kami.",
+			contactViaEmail: "Hubungi via Email",
+			officialContactTitle: "Kontak Resmi",
+			officialContactDesc: "Untuk pertanyaan, konfirmasi perubahan tanggal, maupun bantuan perjalanan, hubungi kami melalui:",
+			announcementDefault: "🌊 Promo Spesial Trip Nusa Penida — Pesan Sekarang!",
+			announcementMobileDefault: "🌊 Promo Trip Nusa Penida"
+		},
+		common: {
+			loading: "Memuat data...",
+			apiConnected: "Terhubung ke Backend API (C:\\resto\\booking-wisata-api)",
+			apiOffline: "Mode Lokal - Menghubungkan ke API...",
+			error: "Terjadi kesalahan sistem. Silakan coba lagi."
+		}
+	},
+	en: {
+		nav: {
+			brand: "Trip Nusa Penida Explore",
+			subtitle: "Tour & Snorkeling",
+			home: "Home",
+			tours: "Tour Packages",
+			categories: "Categories",
+			destinations: "Destinations",
+			checkBooking: "Check Booking",
+			testimonials: "Testimonials",
+			promo: "Special Offers",
+			bookNow: "Book Now",
+			language: "Language",
+			theme: "Theme",
+			dark: "Dark Mode",
+			light: "Light Mode"
+		},
+		hero: {
+			badge: "✨ Premier Bali & Nusa Penida Marine Adventures",
+			title1: "Discover The Magic Of",
+			titleHighlight: "Underwater & Marine Paradise",
+			title2: "With Certified Local Guides",
+			subtitle: "Experience swimming with majestic Manta Rays, snorkeling vibrant coral gardens, and enjoy fast boat transfers between Sanur and Nusa Penida.",
+			searchPlaceholder: "Search tour packages or activities...",
+			allCategories: "All Categories",
+			allDestinations: "All Destinations",
+			searchButton: "Find Tours",
+			statGuests: "Happy Guests",
+			statRating: "Review Rating",
+			statGuides: "Certified Guides",
+			statInstant: "Instant Ticket"
+		},
+		categories: {
+			title: "Featured Experience Categories",
+			subtitle: "Discover top underwater adventures and scenic island tours tailored for your dream holiday",
+			viewAll: "Explore All Categories",
+			allTours: "All Packages"
+		},
+		tours: {
+			title: "Popular Tour & Travel Packages",
+			subtitle: "Handcrafted tours featuring complete amenities, top safety, and transparent pricing",
+			bestSellerBadge: "Best Seller",
+			promoBadge: "Special Offer",
+			perPerson: "/ person",
+			childPrice: "Child: ",
+			included: "Included",
+			viewDetail: "View Details",
+			bookNow: "Book Trip",
+			reviews: "reviews",
+			noTours: "No tour packages match the selected filters.",
+			resetFilter: "Reset Filters",
+			filterTitle: "Filter Search",
+			sortBy: "Sort By:",
+			popular: "Most Popular",
+			priceLow: "Price: Lowest First",
+			priceHigh: "Price: Highest First",
+			ratingHigh: "Top Rated"
+		},
+		tourDetail: {
+			back: "Back to Catalog",
+			itinerary: "Trip Itinerary",
+			includes: "Package Includes",
+			excludes: "Package Excludes",
+			meetingPoint: "Meeting Point & Location",
+			gallery: "Photo Gallery",
+			pricingInfo: "Pricing Breakdown",
+			adultRate: "Adult Ticket",
+			childRate: "Child (3-10 yo)",
+			instantConfirm: "Instant Confirmation",
+			freeCancel: "24/7 CS Support",
+			safePayment: "Secure Payment"
+		},
+		bookingModal: {
+			title: "Tour Reservation Form",
+			subtitle: "Complete your booking details without registration or login required",
+			step1: "1. Traveler Details",
+			step2: "2. Dates & Group Size",
+			step3: "3. Promo Code & Payment Method",
+			fullName: "Full Name",
+			fullNamePlaceholder: "e.g. John Doe",
+			email: "Active Email Address",
+			emailPlaceholder: "john@example.com",
+			phone: "WhatsApp / Mobile Number",
+			phonePlaceholder: "+62 81234567890",
+			tripDate: "Trip Departure Date",
+			adults: "Number of Adults",
+			children: "Children (3-10 yo)",
+			specialRequests: "Special Requests (Optional)",
+			specialRequestsPlaceholder: "e.g. Vegetarian meal request, hotel pickup location, etc.",
+			paymentMethod: "Payment Gateway",
+			danaGapura: "DANA Gapura (E-Wallet & Instant QRIS)",
+			promoCode: "Promo Discount Code",
+			applyPromo: "Apply Code",
+			promoApplied: "Promo code successfully applied!",
+			promoInvalid: "Invalid or expired promo code.",
+			priceSummary: "Price Summary",
+			subtotal: "Ticket Subtotal",
+			discount: "Promo Discount",
+			totalAmount: "Total Payable",
+			submitting: "Saving Reservation to Database...",
+			payNow: "Bayar Sekarang",
+			submitBooking: "Bayar Sekarang",
+			secureNote: "Protected by Cloudflare & DANA Gateway encryption"
+		},
+		bookingSuccess: {
+			title: "Reservation Successfully Created!",
+			subtitle: "Your booking has been registered in the database. Complete payment with DANA Gapura:",
+			bookingCode: "Your Booking Code",
+			copyCode: "Copy Code",
+			copied: "Copied to Clipboard!",
+			danaTitle: "DANA Enterprise (Gapura API) Payment",
+			danaSubtitle: "Pay instantly using DANA Balance or Scan Gapura QRIS:",
+			totalTagihan: "Total Amount",
+			payWithDanaBtn: "Pay Now via DANA Gapura",
+			processingPayment: "Connecting to DANA Gapura...",
+			paymentSuccessMsg: "✓ Payment Verified! Ticket status: PAID.",
+			checkStatusBtn: "View Ticket & Booking Status",
+			closeBtn: "Close & Return"
+		},
+		checkBooking: {
+			modalTitle: "Transaction History & Ticket Tracking",
+			modalSubtitle: "Enterprise DANA Payment Gateway & Official E-Ticket Portal",
+			tabHistory: "Transaction History",
+			tabSearch: "Search Booking Code",
+			deviceNotice: "Showing bookings recorded on this device:",
+			refreshStatus: "Refresh Status",
+			noHistoryTitle: "No Transaction History Yet",
+			noHistoryDesc: "Bookings you create on this device will automatically be listed here.",
+			exploreTours: "Explore Tour Packages Now →",
+			searchLabel: "Enter Reservation Booking Code:",
+			placeholder: "e.g. BK-20261108-XXXX",
+			searchBtn: "Find Ticket",
+			searching: "Searching...",
+			notFound: "Booking code not found in the database. Please double-check your code.",
+			backToList: "Back to History",
+			refreshRealtime: "Refresh Real-Time Status",
+			waitingPayment: "Waiting for DANA Gateway Payment",
+			timeRemaining: "Payment Time Remaining:",
+			totalBill: "Total Amount:",
+			waitingDesc: "Your reservation is secured. Please complete payment via the official DANA gateway before time expires to avoid automatic cancellation.",
+			continuePayment: "Continue Payment via DANA Gateway →",
+			simulateCheck: "I Have Paid (Verify Automatically)",
+			checking: "Verifying...",
+			paidVerified: "Payment Verified & Settled",
+			paidSuccessTitle: "Payment Transaction Successful!",
+			invoiceSentNotice: "Official invoice has been sent to your email address:",
+			invoiceExplain: "Proof of payment and official e-ticket have been sent to your inbox. This e-ticket is valid for check-in at the harbor or tour meeting point.",
+			printInvoice: "Print / Download E-Ticket Invoice",
+			whatsappCs: "WhatsApp Support",
+			cancelledTitle: "Booking Cancelled",
+			failedTitle: "Payment Failed / Expired",
+			statusNoticeLabel: "Status Details:",
+			expiredNotice: "Payment Failed. Payment time has expired and your reservation was automatically cancelled by the system.",
+			expiredExplain: "The 30-minute transaction payment window has ended. Your reserved tour quota has been returned to general availability. You can rebook anytime.",
+			rebookBtn: "Rebook This Tour Package Now →",
+			bookingCodeOfficial: "Official Booking Code",
+			paymentMethodLabel: "Payment Method",
+			qrBoardingPass: "QR Boarding Pass",
+			scanAtHarbor: "Scan at Harbor / Location",
+			tourPackage: "Tour Package:",
+			customerName: "Guest Name:",
+			customerEmail: "Guest Email:",
+			tripDate: "Trip Date:",
+			paxCount: "Total Guests:",
+			subtotalLabel: "Ticket Subtotal",
+			discountLabel: "Promo Discount",
+			totalPaidLabel: "Total Paid (Settled)",
+			statusPaid: "PAID (DANA)",
+			statusFailed: "FAILED / EXPIRED",
+			statusWaiting: "WAITING FOR PAYMENT",
+			adults: "Adults",
+			children: "Children",
+			copied: "Copied ✓",
+			copy: "Copy",
+			seeDetail: "Details →",
+			viewETicket: "View E-Ticket & Invoice",
+			rebookShort: "Rebook",
+			remainingTime: "Time Remaining:",
+			invoiceSentEmail: "Invoice sent to email",
+			sessionExpired: "Payment session expired",
+			notesLabel: "Notes:"
+		},
+		orderSuccess: {
+			backHome: "Back to Home",
+			verifying: "Verifying DANA payment status...",
+			paidBadge: "Payment Verified & Settled",
+			paidTitle: "Payment Transaction Successful!",
+			invoiceConfirm: "Official Invoice Delivery Confirmation:",
+			invoiceNotice: "Payment successful and the invoice has been sent to your email address: {email}.",
+			invoiceDesc: "Official e-ticket has been automatically issued and is valid to show to harbor boarding staff / tour guide on departure day.",
+			printInvoice: "Print / Download E-Ticket Invoice",
+			whatsappCs: "WhatsApp Support",
+			waitingBadge: "Waiting for DANA Payment",
+			waitingTitle: "Complete Your Payment",
+			timeRemaining: "Payment Time Remaining:",
+			waitingDesc: "Your reservation is secured. Please complete payment via the official DANA gateway before time expires to avoid automatic cancellation.",
+			resumePayment: "Continue Payment via DANA Gateway →",
+			simulateCheck: "I Have Paid (Verify Automatically)",
+			checking: "Verifying...",
+			expiredBadge: "Reservation Cancelled",
+			expiredTitle: "Payment Failed / Expired",
+			statusDetail: "Status Details:",
+			expiredNotice: "Payment Failed. Payment time has expired and your reservation was automatically cancelled by the system.",
+			expiredDesc: "The 30-minute transaction payment window has ended. Your reserved tour quota has been returned to general availability. You can rebook anytime by clicking below.",
+			rebookBtn: "Rebook This Tour Package Now →",
+			bookingDetails: "Booking Details & E-Ticket",
+			bookingCode: "Official Booking Code",
+			paymentMethod: "Payment Method",
+			qrTitle: "QR Boarding Pass",
+			scanNotice: "Scan at Harbor / Location",
+			tourTitle: "Tour Package:",
+			guestName: "Guest Name:",
+			guestEmail: "Guest Email:",
+			tourDate: "Trip Date:",
+			guestCount: "Total Guests:",
+			subtotal: "Ticket Subtotal",
+			discount: "Promo Discount",
+			totalPaid: "Total Amount",
+			adults: "Adults",
+			children: "Children"
+		},
+		promos: {
+			title: "Current Deals & Promos",
+			subtitle: "Apply these coupon codes at checkout to enjoy exclusive holiday discounts",
+			copyCoupon: "Copy Code",
+			validUntil: "Valid until",
+			minSpend: "Min. spend"
+		},
+		testimonials: {
+			title: "What Travelers Say",
+			subtitle: "Authentic reviews from adventurers who experienced magical trips with us",
+			writeReview: "Write a Review",
+			verifiedTrip: "Verified Traveler",
+			formTitle: "Share Your Adventure Experience",
+			name: "Your Full Name",
+			email: "Booking Email Address",
+			rating: "Star Rating",
+			tourName: "Tour Package Taken",
+			comment: "Your Review / Story",
+			submitReview: "Submit Review",
+			reviewSuccess: "Thank you! Your review has been submitted successfully."
+		},
+		footer: {
+			desc: "Trusted marine tourism, Nusa Penida snorkeling, island excursions, and express fast boat tickets in Bali.",
+			quickLinks: "Quick Links",
+			destinations: "Popular Destinations",
+			support: "Help & Support",
+			terms: "Terms of Service",
+			privacy: "Privacy Policy",
+			contactTitle: "Contact Us",
+			address: "Jl. Hang Tuah No. 45, Sanur Harbour, Denpasar, Bali 80227",
+			phone: "+62 812-3456-7890",
+			email: "info@tripnusapenidaexplore.my.id",
+			paymentPartners: "Powered by DANA Gapura SaaS Payment Gateway",
+			copyright: "All Rights Reserved.",
+			refundPolicy: "Refund Policy",
+			faq: "FAQ",
+			operatingHoursDefault: "Open Daily (06:00 - 21:00 WITA)"
+		},
+		extra: {
+			popularDestinationBadge: "Top Destination",
+			featuredLoading: "Loading featured package...",
+			popularTourism: "Top Experience",
+			featuredPackagesBadge: "✨ Featured Tour Packages",
+			activeFilters: "Active Filters:",
+			destinationLabel: "Destination:",
+			categoryLabel: "Category:",
+			searchLabel: "Search:",
+			loadingTours: "Loading tour packages...",
+			startingFrom: "Starting from",
+			noToursTitle: "No tour packages available yet",
+			noToursDesc: "Please check back shortly or contact our customer support.",
+			reloadBtn: "Reload",
+			aboutPackage: "About This Tour Package",
+			defaultIncludes: "Standard facilities, insurance, and experienced local guide",
+			defaultExcludes: "Personal expenses",
+			pricePerPersonLabel: "Package Price / Person",
+			personUnit: "pax",
+			netPrice: "Net Price",
+			activeCouponsBadge: "🎁 Active Discount Coupons",
+			specificPackages: "Applicable Packages:",
+			validAllPackages: "Valid for all tour packages",
+			copiedShort: "✓ Copied",
+			testimonialsBadge: "⭐ Traveler Testimonials",
+			closeForm: "Close Form",
+			verifiedReviewBadge: "🛡️ Verified Review",
+			noReviewsYet: "No published reviews yet.",
+			beFirstReview: "Be the first to write a review",
+			verifyContactLabel: "Booking Email or Last 4 Digits of Phone/WhatsApp",
+			verifyContactPlaceholder: "e.g. name@email.com or 8184",
+			verifyContactHint: "🔒 Dual verification to protect your personal data & e-ticket.",
+			backHome: "Back to Home",
+			termsBadge: "📜 Terms of Service",
+			termsTitle: "Terms & Conditions",
+			termsSubtitle: "Applicable to all tour package and fast boat bookings through",
+			refundBadge: "💳 Refund & Reschedule Policy",
+			refundTitle: "Refund Policy",
+			refundSubtitle: "Refund and departure date rescheduling policy at",
+			refundMainHeading: "No Refund Policy",
+			rescheduleEmailLabel: "Reschedule Confirmation Email",
+			sendRescheduleEmail: "✉️ Send Reschedule Email",
+			faqBadge: "❓ Help & Information",
+			faqTitle: "Frequently Asked Questions (FAQ)",
+			faqSubtitle: "Frequently asked questions about tour bookings & policies at",
+			moreQuestionsTitle: "Still have questions?",
+			moreQuestionsDesc: "Contact our team via email at",
+			orOfficialWa: "or our official WhatsApp.",
+			contactViaEmail: "Contact via Email",
+			officialContactTitle: "Official Contact",
+			officialContactDesc: "For inquiries, reschedule confirmations, or travel assistance, please contact us via:",
+			announcementDefault: "🌊 Special Nusa Penida Trip Promo — Book Now!",
+			announcementMobileDefault: "🌊 Nusa Penida Trip Promo"
+		},
+		common: {
+			loading: "Loading data...",
+			apiConnected: "Connected to Backend API (C:\\resto\\booking-wisata-api)",
+			apiOffline: "Local Hybrid Mode - Seamless API Synchronized",
+			error: "A system error occurred. Please try again."
+		}
+	}
+};
+function useLanguage() {
+	const setLocale = (locale) => {
+		currentLocale.value = locale;
+	};
+	const toggleLocale = () => {
+		setLocale(currentLocale.value === "id" ? "en" : "id");
+	};
+	const t = (path) => {
+		const keys = path.split(".");
+		let result = translations[currentLocale.value];
+		for (const k of keys) if (result && typeof result === "object" && k in result) result = result[k];
+		else return path;
+		return typeof result === "string" ? result : path;
+	};
+	const cmsText = (company, idKey, enKey, fallbackTKey) => {
+		if (currentLocale.value === "en") {
+			const enVal = company?.[enKey];
+			if (typeof enVal === "string" && enVal.trim()) return enVal.trim();
+			if (fallbackTKey) return t(fallbackTKey);
+			const idVal = company?.[idKey];
+			return typeof idVal === "string" ? idVal : "";
+		}
+		const idVal = company?.[idKey];
+		if (typeof idVal === "string" && idVal.trim()) return idVal.trim();
+		return fallbackTKey ? t(fallbackTKey) : "";
+	};
+	const trEntity = (type, id, field = "title", fallbackIdValue) => {
+		if (currentLocale.value === "en" && id) {
+			const enVal = (entityTranslations.value[type]?.[id])?.[`${field}En`];
+			if (typeof enVal === "string" && enVal.trim()) return enVal.trim();
+		}
+		return fallbackIdValue || "";
+	};
+	return {
+		locale: computed(() => currentLocale.value),
+		entityTranslations,
+		setEntityTranslationsFromProfile,
+		setLocale,
+		toggleLocale,
+		t,
+		cmsText,
+		trEntity
+	};
+}
 // app/composables/useWisataApi.ts
 var globalRefreshPromise = null;
 var decodeJwtExpMs = (token) => {
@@ -2329,10 +3037,14 @@ function useWisataApi() {
 		try {
 			const res = await apiClient.get("/company/profile");
 			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			if (data && typeof data === "object") return {
-				...defaultProfile,
-				...data
-			};
+			if (data && typeof data === "object") {
+				const merged = {
+					...defaultProfile,
+					...data
+				};
+				setEntityTranslationsFromProfile(merged);
+				return merged;
+			}
 		} catch (err) {}
 		return defaultProfile;
 	};
@@ -3360,8 +4072,8 @@ var _sfc_main$1 = {
 		const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
 		const description = _error.message || _error.toString();
 		const stack = void 0;
-		const _Error404 = defineAsyncComponent(() => import('../build/error-404-Dt78l3dn.mjs'));
-		const _Error = defineAsyncComponent(() => import('../build/error-500-cFDY5PnK.mjs'));
+		const _Error404 = defineAsyncComponent(() => import('../build/error-404-DsEMUUlu.mjs'));
+		const _Error = defineAsyncComponent(() => import('../build/error-500-BuvSNWUK.mjs'));
 		const ErrorTemplate = is404 ? _Error404 : _Error;
 		return (_ctx, _push, _parent, _attrs) => {
 			_push(ssrRenderComponent(unref(ErrorTemplate), mergeProps({
@@ -3460,5 +4172,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useHead as a, useRoute$1 as b, appDiagnostics as c, useAsyncData as d, useRuntimeConfig as e, useRouter$1 as f, encodeRoutePath as g, isRootedPath as h, isAbsoluteHref as i, useNuxtApp as j, nuxtLinkDefaults as k, entry as l, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
+export { useLanguage as a, useHead as b, useRoute$1 as c, appDiagnostics as d, useAsyncData as e, useRuntimeConfig as f, useRouter$1 as g, encodeRoutePath as h, isAbsoluteHref as i, isRootedPath as j, useNuxtApp as k, nuxtLinkDefaults as l, entry as m, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
 //# sourceMappingURL=entry.mjs.map
