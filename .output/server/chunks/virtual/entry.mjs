@@ -957,32 +957,32 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-ur-48dl2.mjs')
+		component: () => import('../build/admin-Bii_OUt7.mjs')
 	},
 	{
 		name: "faq",
 		path: "/faq",
-		component: () => import('../build/faq-BNwW_MaU.mjs')
+		component: () => import('../build/faq-CekFEp5y.mjs')
 	},
 	{
 		name: "order-success",
 		path: "/order-success",
-		component: () => import('../build/order-success-D_7SzTYc.mjs')
+		component: () => import('../build/order-success-CdihjNwX.mjs')
 	},
 	{
 		name: "refund-policy",
 		path: "/refund-policy",
-		component: () => import('../build/refund-policy-CzXizAei.mjs')
+		component: () => import('../build/refund-policy-CoUt1TvD.mjs')
 	},
 	{
 		name: "syarat-ketentuan",
 		path: "/syarat-ketentuan",
-		component: () => import('../build/syarat-ketentuan-C65kE4T4.mjs')
+		component: () => import('../build/syarat-ketentuan-Cd4qp4SM.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-GQjqZzVz.mjs')
+		component: () => import('../build/pages-iQ9XMCZB.mjs')
 	}
 ];
 // node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -1883,7 +1883,7 @@ var translations = {
 			specialRequests: "Catatan Khusus (Opsional)",
 			specialRequestsPlaceholder: "Contoh: Permintaan makanan vegetarian, jemputan hotel, dll.",
 			paymentMethod: "Metode Pembayaran",
-			danaGapura: "DANA Gapura (E-Wallet & QRIS Otomatis)",
+			danaGapura: "iPaymu Payment Gateway (QRIS, Virtual Account, E-Wallet & Retail)",
 			promoCode: "Kode Promo Diskon",
 			applyPromo: "Gunakan Kode",
 			promoApplied: "Kode promo berhasil digunakan!",
@@ -1895,26 +1895,26 @@ var translations = {
 			submitting: "Menyimpan Pemesanan ke Database...",
 			payNow: "Bayar Sekarang",
 			submitBooking: "Bayar Sekarang",
-			secureNote: "Transaksi diproteksi enkripsi Cloudflare & DANA Gateway"
+			secureNote: "Transaksi diproteksi enkripsi Cloudflare & iPaymu Payment Gateway"
 		},
 		bookingSuccess: {
 			title: "Pesanan Berhasil Disimpan!",
-			subtitle: "Kode Booking Anda telah terdaftar di database sistem. Selesaikan pembayaran dengan DANA Gapura:",
+			subtitle: "Kode Booking Anda telah terdaftar di database sistem. Selesaikan pembayaran melalui iPaymu:",
 			bookingCode: "Kode Booking Anda",
 			copyCode: "Salin Kode",
 			copied: "Tersalin ke Clipboard!",
-			danaTitle: "Pembayaran DANA Enterprise (Gapura API)",
-			danaSubtitle: "Bayar instan menggunakan Saldo DANA atau scan QRIS Gapura:",
+			danaTitle: "Pembayaran iPaymu Payment Gateway",
+			danaSubtitle: "Bayar instan melalui QRIS, Virtual Account Bank, E-Wallet, atau Gerai Retail:",
 			totalTagihan: "Total Tagihan",
-			payWithDanaBtn: "Bayar Sekarang dengan DANA Gapura",
-			processingPayment: "Menghubungkan ke DANA Gapura...",
+			payWithDanaBtn: "Bayar Sekarang via iPaymu",
+			processingPayment: "Menghubungkan ke iPaymu...",
 			paymentSuccessMsg: "✓ Pembayaran Berhasil Terverifikasi! Status Tiket: LUNAS (PAID).",
 			checkStatusBtn: "Lihat Tiket & Status Booking",
 			closeBtn: "Tutup & Kembali"
 		},
 		checkBooking: {
 			modalTitle: "Riwayat Transaksi & Pelacakan Tiket",
-			modalSubtitle: "Portal Enterprise Status Pembayaran DANA Gapura & E-Tiket Resmi",
+			modalSubtitle: "Portal Enterprise Status Pembayaran iPaymu & E-Tiket Resmi",
 			tabHistory: "Riwayat Transaksi",
 			tabSearch: "Cari Kode Booking",
 			deviceNotice: "Menampilkan pesanan yang tercatat di perangkat Anda:",
@@ -1929,11 +1929,11 @@ var translations = {
 			notFound: "Kode booking tidak ditemukan di database. Pastikan kode yang Anda masukkan benar.",
 			backToList: "Kembali ke Riwayat",
 			refreshRealtime: "Perbarui Status Real-Time",
-			waitingPayment: "Menunggu Pembayaran DANA Gapura",
+			waitingPayment: "Menunggu Pembayaran iPaymu",
 			timeRemaining: "Batas Waktu Pembayaran:",
 			totalBill: "Total Tagihan:",
-			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi DANA sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
-			continuePayment: "Lanjutkan Pembayaran via DANA Gateway →",
+			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi iPaymu sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
+			continuePayment: "Lanjutkan Pembayaran via iPaymu →",
 			simulateCheck: "Saya Sudah Membayar (Cek Verifikasi Otomatis)",
 			checking: "Memeriksa...",
 			paidVerified: "Pembayaran Terverifikasi Lunas",
@@ -1946,7 +1946,7 @@ var translations = {
 			failedTitle: "Pembayaran Gagal / Kadaluarsa",
 			statusNoticeLabel: "Keterangan Status:",
 			expiredNotice: "Pembayaran Gagal. Waktu pembayaran telah habis (kadaluarsa) dan pesanan telah dibatalkan otomatis oleh sistem.",
-			expiredExplain: "Batas waktu penyelesaian transaksi 30 menit telah berakhir. Slot kuota paket wisata ini telah dikembalikan ke sistem umum. Anda dapat melakukan pemesanan ulang kapan saja.",
+			expiredExplain: "Batas waktu penyelesaian transaksi telah berakhir. Slot kuota paket wisata ini telah dikembalikan ke sistem umum. Anda dapat melakukan pemesanan ulang kapan saja.",
 			rebookBtn: "Pesan Ulang Paket Wisata Ini Sekarang →",
 			bookingCodeOfficial: "Kode Reservasi Resmi",
 			paymentMethodLabel: "Metode Pembayaran",
@@ -1960,7 +1960,7 @@ var translations = {
 			subtotalLabel: "Subtotal Tiket Wisata",
 			discountLabel: "Diskon Promo",
 			totalPaidLabel: "Total Pembayaran (Lunas)",
-			statusPaid: "LUNAS (DANA)",
+			statusPaid: "LUNAS (iPaymu)",
 			statusFailed: "GAGAL / KADALUARSA",
 			statusWaiting: "MENUNGGU BAYAR",
 			adults: "Dewasa",
@@ -1977,7 +1977,7 @@ var translations = {
 		},
 		orderSuccess: {
 			backHome: "Kembali ke Beranda",
-			verifying: "Memverifikasi status transaksi DANA Gapura...",
+			verifying: "Memverifikasi status transaksi iPaymu...",
 			paidBadge: "Pembayaran Terverifikasi Lunas",
 			paidTitle: "Transaksi Pembayaran Sukses!",
 			invoiceConfirm: "Konfirmasi Pengiriman Invoice Resmi:",
@@ -1985,11 +1985,11 @@ var translations = {
 			invoiceDesc: "E-Tiket resmi telah diterbitkan secara otomatis dan valid untuk ditunjukkan kepada petugas boarding pelabuhan / tour guide pada hari keberangkatan.",
 			printInvoice: "Cetak / Unduh Invoice E-Tiket",
 			whatsappCs: "WhatsApp CS",
-			waitingBadge: "Menunggu Pembayaran DANA Gapura",
+			waitingBadge: "Menunggu Pembayaran iPaymu",
 			waitingTitle: "Selesaikan Pembayaran Anda",
 			timeRemaining: "Batas Waktu Pembayaran:",
-			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi DANA sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
-			resumePayment: "Lanjutkan Pembayaran via DANA Gateway →",
+			waitingDesc: "Pesanan Anda telah diamankan. Silakan lanjutkan pembayaran ke portal resmi iPaymu sebelum batas waktu berakhir agar slot tidak dibatalkan otomatis.",
+			resumePayment: "Lanjutkan Pembayaran via iPaymu →",
 			simulateCheck: "Saya Sudah Membayar (Cek Verifikasi Otomatis)",
 			checking: "Memeriksa...",
 			expiredBadge: "Transaksi Dibatalkan",
@@ -2046,7 +2046,7 @@ var translations = {
 			address: "Jl. Hang Tuah No. 45, Pelabuhan Sanur, Denpasar Selatan, Bali 80227",
 			phone: "+62 812-3456-7890",
 			email: "info@tripnusapenidaexplore.my.id",
-			paymentPartners: "Didukung oleh DANA Gapura SaaS Payment Gateway",
+			paymentPartners: "Didukung oleh iPaymu Payment Gateway",
 			copyright: "Hak Cipta Dilindungi Undang-Undang.",
 			refundPolicy: "Refund Policy",
 			faq: "FAQ",
@@ -2203,7 +2203,7 @@ var translations = {
 			specialRequests: "Special Requests (Optional)",
 			specialRequestsPlaceholder: "e.g. Vegetarian meal request, hotel pickup location, etc.",
 			paymentMethod: "Payment Gateway",
-			danaGapura: "DANA Gapura (E-Wallet & Instant QRIS)",
+			danaGapura: "iPaymu Payment Gateway (QRIS, Virtual Account, E-Wallet & Retail)",
 			promoCode: "Promo Discount Code",
 			applyPromo: "Apply Code",
 			promoApplied: "Promo code successfully applied!",
@@ -2213,28 +2213,28 @@ var translations = {
 			discount: "Promo Discount",
 			totalAmount: "Total Payable",
 			submitting: "Saving Reservation to Database...",
-			payNow: "Bayar Sekarang",
-			submitBooking: "Bayar Sekarang",
-			secureNote: "Protected by Cloudflare & DANA Gateway encryption"
+			payNow: "Pay Now",
+			submitBooking: "Pay Now",
+			secureNote: "Protected by Cloudflare & iPaymu Payment Gateway encryption"
 		},
 		bookingSuccess: {
 			title: "Reservation Successfully Created!",
-			subtitle: "Your booking has been registered in the database. Complete payment with DANA Gapura:",
+			subtitle: "Your booking has been registered in the database. Complete payment with iPaymu:",
 			bookingCode: "Your Booking Code",
 			copyCode: "Copy Code",
 			copied: "Copied to Clipboard!",
-			danaTitle: "DANA Enterprise (Gapura API) Payment",
-			danaSubtitle: "Pay instantly using DANA Balance or Scan Gapura QRIS:",
+			danaTitle: "iPaymu Payment Gateway",
+			danaSubtitle: "Pay instantly using QRIS, Bank Virtual Account, E-Wallet, or Retail Outlets:",
 			totalTagihan: "Total Amount",
-			payWithDanaBtn: "Pay Now via DANA Gapura",
-			processingPayment: "Connecting to DANA Gapura...",
+			payWithDanaBtn: "Pay Now via iPaymu",
+			processingPayment: "Connecting to iPaymu...",
 			paymentSuccessMsg: "✓ Payment Verified! Ticket status: PAID.",
 			checkStatusBtn: "View Ticket & Booking Status",
 			closeBtn: "Close & Return"
 		},
 		checkBooking: {
 			modalTitle: "Transaction History & Ticket Tracking",
-			modalSubtitle: "Enterprise DANA Payment Gateway & Official E-Ticket Portal",
+			modalSubtitle: "Enterprise iPaymu Payment Gateway & Official E-Ticket Portal",
 			tabHistory: "Transaction History",
 			tabSearch: "Search Booking Code",
 			deviceNotice: "Showing bookings recorded on this device:",
@@ -2249,11 +2249,11 @@ var translations = {
 			notFound: "Booking code not found in the database. Please double-check your code.",
 			backToList: "Back to History",
 			refreshRealtime: "Refresh Real-Time Status",
-			waitingPayment: "Waiting for DANA Gateway Payment",
+			waitingPayment: "Waiting for iPaymu Payment",
 			timeRemaining: "Payment Time Remaining:",
 			totalBill: "Total Amount:",
-			waitingDesc: "Your reservation is secured. Please complete payment via the official DANA gateway before time expires to avoid automatic cancellation.",
-			continuePayment: "Continue Payment via DANA Gateway →",
+			waitingDesc: "Your reservation is secured. Please complete payment via the official iPaymu gateway before time expires to avoid automatic cancellation.",
+			continuePayment: "Continue Payment via iPaymu →",
 			simulateCheck: "I Have Paid (Verify Automatically)",
 			checking: "Verifying...",
 			paidVerified: "Payment Verified & Settled",
@@ -2266,7 +2266,7 @@ var translations = {
 			failedTitle: "Payment Failed / Expired",
 			statusNoticeLabel: "Status Details:",
 			expiredNotice: "Payment Failed. Payment time has expired and your reservation was automatically cancelled by the system.",
-			expiredExplain: "The 30-minute transaction payment window has ended. Your reserved tour quota has been returned to general availability. You can rebook anytime.",
+			expiredExplain: "The transaction payment window has ended. Your reserved tour quota has been returned to general availability. You can rebook anytime.",
 			rebookBtn: "Rebook This Tour Package Now →",
 			bookingCodeOfficial: "Official Booking Code",
 			paymentMethodLabel: "Payment Method",
@@ -2280,7 +2280,7 @@ var translations = {
 			subtotalLabel: "Ticket Subtotal",
 			discountLabel: "Promo Discount",
 			totalPaidLabel: "Total Paid (Settled)",
-			statusPaid: "PAID (DANA)",
+			statusPaid: "PAID (iPaymu)",
 			statusFailed: "FAILED / EXPIRED",
 			statusWaiting: "WAITING FOR PAYMENT",
 			adults: "Adults",
@@ -2297,7 +2297,7 @@ var translations = {
 		},
 		orderSuccess: {
 			backHome: "Back to Home",
-			verifying: "Verifying DANA payment status...",
+			verifying: "Verifying iPaymu payment status...",
 			paidBadge: "Payment Verified & Settled",
 			paidTitle: "Payment Transaction Successful!",
 			invoiceConfirm: "Official Invoice Delivery Confirmation:",
@@ -2305,11 +2305,11 @@ var translations = {
 			invoiceDesc: "Official e-ticket has been automatically issued and is valid to show to harbor boarding staff / tour guide on departure day.",
 			printInvoice: "Print / Download E-Ticket Invoice",
 			whatsappCs: "WhatsApp Support",
-			waitingBadge: "Waiting for DANA Payment",
+			waitingBadge: "Waiting for iPaymu Payment",
 			waitingTitle: "Complete Your Payment",
 			timeRemaining: "Payment Time Remaining:",
-			waitingDesc: "Your reservation is secured. Please complete payment via the official DANA gateway before time expires to avoid automatic cancellation.",
-			resumePayment: "Continue Payment via DANA Gateway →",
+			waitingDesc: "Your reservation is secured. Please complete payment via the official iPaymu gateway before time expires to avoid automatic cancellation.",
+			resumePayment: "Continue Payment via iPaymu →",
 			simulateCheck: "I Have Paid (Verify Automatically)",
 			checking: "Verifying...",
 			expiredBadge: "Reservation Cancelled",
@@ -2366,7 +2366,7 @@ var translations = {
 			address: "Jl. Hang Tuah No. 45, Sanur Harbour, Denpasar, Bali 80227",
 			phone: "+62 812-3456-7890",
 			email: "info@tripnusapenidaexplore.my.id",
-			paymentPartners: "Powered by DANA Gapura SaaS Payment Gateway",
+			paymentPartners: "Powered by iPaymu Payment Gateway",
 			copyright: "All Rights Reserved.",
 			refundPolicy: "Refund Policy",
 			faq: "FAQ",
@@ -2863,56 +2863,22 @@ function useWisataApi() {
 				...bookingData,
 				adultCount: Number(bookingData.adultCount || 1),
 				childCount: Number(bookingData.childCount || 0),
-				turnstileToken: "1x00000000000000000000AA"
+				paymentMethod: bookingData.paymentMethod || "IPAYMU"
 			});
 			const d = res.data?.data !== void 0 ? res.data.data : res.data;
 			if (d) {
 				if (!d.validUpTo) {
 					const created = d.createdAt ? new Date(d.createdAt).getTime() : Date.now();
-					d.validUpTo = new Date(created + 18e5).toISOString();
+					d.validUpTo = new Date(created + 36e5).toISOString();
 					d.expiryTime = d.validUpTo;
 				}
-				if (!d.checkoutUrl) d.checkoutUrl = `https://m.dana.id/d/portal/cashier/checkout?bizNo=${d.bookingCode}`;
+				if (!d.checkoutUrl && d.ipaymu?.checkout_url) d.checkoutUrl = d.ipaymu.checkout_url;
 				return d;
 			}
+			throw new Error("Respons server kosong saat membuat pesanan.");
 		} catch (err) {
-			console.warn("Backend booking API warning, activating fallback:", err?.message);
+			throw new Error(parseErrorMessage(err) || "Gagal membuat sesi pembayaran iPaymu. Silakan coba lagi.");
 		}
-		const now = /* @__PURE__ */ new Date();
-		const validUpTo = new Date(now.getTime() + 18e5).toISOString();
-		const bookingCode = `BK-${now.toISOString().slice(0, 10).replace(/-/g, "")}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
-		const matchingTour = DEFAULT_MASTER_TOURS.find((t) => t.id === bookingData.tourPackageId);
-		const basePrice = Number(matchingTour?.price || 55e4);
-		const subtotal = Number(bookingData.adultCount || 1) * basePrice + Number(bookingData.childCount || 0) * (matchingTour?.childPrice || basePrice * .75);
-		const totalAmount = subtotal;
-		const checkoutUrl = `https://m.dana.id/d/portal/cashier/checkout?bizNo=${bookingCode}`;
-		return {
-			id: `bk-${Date.now()}`,
-			bookingCode,
-			customerName: bookingData.customerName,
-			customerEmail: bookingData.customerEmail,
-			customerPhone: bookingData.customerPhone,
-			tourDate: bookingData.tourDate,
-			adultCount: Number(bookingData.adultCount || 1),
-			childCount: Number(bookingData.childCount || 0),
-			basePrice,
-			subtotal,
-			discountAmount: 0,
-			totalAmount,
-			customerNotes: bookingData.customerNotes,
-			paymentMethod: "DANA_GAPURA",
-			paymentStatus: "UNPAID",
-			status: "PENDING",
-			checkoutUrl,
-			validUpTo,
-			expiryTime: validUpTo,
-			createdAt: now.toISOString(),
-			tourPackage: {
-				id: bookingData.tourPackageId,
-				title: matchingTour?.title || "Paket Wisata Bahari",
-				featuredImage: matchingTour?.featuredImage || "/hero-ocean.webp"
-			}
-		};
 	};
 	const checkBooking = async (bookingCode, opts) => {
 		const cleanCode = bookingCode.trim().toUpperCase();
@@ -2945,9 +2911,11 @@ function useWisataApi() {
 			};
 		}
 	};
-	const checkDanaPaymentStatus = async (bookingCode) => {
+	const checkDanaPaymentStatus = async (bookingCode, trxId) => {
 		try {
-			const res = await apiClient.get(`/payments/status/${encodeURIComponent(bookingCode.trim())}`);
+			const params = {};
+			if (trxId && String(trxId).trim()) params.trx_id = String(trxId).trim();
+			const res = await apiClient.get(`/payments/status/${encodeURIComponent(bookingCode.trim())}`, { params });
 			return res.data?.data !== void 0 ? res.data.data : res.data;
 		} catch (err) {
 			return null;
@@ -3003,10 +2971,12 @@ function useWisataApi() {
 		try {
 			const res = await apiClient.post(`/bookings/${encodeURIComponent(cleanCode)}/pay`);
 			const d = res.data?.data !== void 0 ? res.data.data : res.data;
-			const url = d.checkoutUrl || d.checkout_url || d.dana?.checkout_url;
+			const url = d?.checkoutUrl || d?.checkout_url || d?.ipaymu?.checkout_url;
 			if (url && typeof url === "string" && url.startsWith("http")) return url;
-		} catch (err) {}
-		return `https://m.dana.id/n/pg/checkout?bizNo=${encodeURIComponent(cleanCode)}`;
+			throw new Error("Link pembayaran iPaymu tidak tersedia.");
+		} catch (err) {
+			throw new Error(parseErrorMessage(err) || "Gagal mendapatkan link pembayaran iPaymu.");
+		}
 	};
 	const getCompanyProfile = async () => {
 		const defaultProfile = {

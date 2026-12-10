@@ -1,7 +1,6 @@
 import { a as useLanguage, u as useWisataApi } from '../virtual/entry.mjs';
 import { N as NuxtLink } from './nuxt-link-BmtLLl28.mjs';
 import { u as useTheme, s as ssrRenderList$2 } from './useTheme-BxIF_9kW.mjs';
-import { _ as _virtual_public__2Fdana_logo_default } from './_virtual_public-BP4r-XaF.mjs';
 import { defineComponent, ref, computed, watch, mergeProps, unref, withCtx, createTextVNode, toDisplayString, useSSRContext } from 'vue';
 import { p as publicAssetsURL } from '../routes/renderer.mjs';
 import { ssrRenderAttrs, ssrRenderAttr, ssrInterpolate, ssrRenderStyle, ssrRenderComponent } from 'vue/server-renderer';
@@ -225,7 +224,7 @@ var FooterSection_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ de
 				}),
 				_: 1
 			}, _parent));
-			_push(`</div></div><div class="flex flex-wrap items-center gap-3"><div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 shadow-sm hover:border-[#108ee9]/50 transition-colors"><span class="text-[11px] font-medium text-slate-400">Didukung oleh</span><div class="h-5 px-1.5 rounded bg-white flex items-center justify-center shrink-0 shadow-xs"><img${ssrRenderAttr("src", _virtual_public__2Fdana_logo_default)} alt="DANA Official Logo" class="h-3.5 w-auto object-contain"></div><span class="text-xs font-bold text-slate-200"> DANA Gapura SaaS Payment Gateway </span></div><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-rose-400 border border-slate-700">QRIS</span></div></div></div></footer>`);
+			_push(`</div></div><div class="flex flex-wrap items-center gap-2.5"><div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 shadow-sm hover:border-teal-500/50 transition-colors"><span class="text-[11px] font-medium text-slate-400">${ssrInterpolate(unref(locale) === "en" ? "Powered by" : "Didukung oleh")}</span><span class="px-2 py-0.5 rounded bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-black text-[11px] tracking-tight shadow-xs">iPaymu</span><span class="text-xs font-bold text-slate-200"> iPaymu Payment Gateway </span></div><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-rose-400 border border-slate-700">QRIS</span><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-teal-400 border border-slate-700">VA Bank</span><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-sky-400 border border-slate-700">E-Wallet</span></div></div></div></footer>`);
 		};
 	}
 });
@@ -239,4 +238,4 @@ FooterSection_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) =
 var FooterSection_default = Object.assign(FooterSection_vue_vue_type_script_setup_true_lang_default, { __name: "FooterSection" });
 
 export { FooterSection_default as F, Navbar_default as N, _virtual_public__2Flogo_trip_default as _ };
-//# sourceMappingURL=FooterSection-CM7RvXf8.mjs.map
+//# sourceMappingURL=FooterSection-DFabxgv5.mjs.map
