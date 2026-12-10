@@ -27,6 +27,7 @@ import 'unhead/utils';
 import 'axios';
 
 // app/pages/admin/index.vue?vue&type=script&setup=true&lang.ts
+var DEFAULT_REFUND_HIGHLIGHT = "Seluruh paket wisata, layanan tour, maupun tiket fast boat yang telah dibeli dan dibayar tidak dapat dibatalkan dan tidak dapat dilakukan pengembalian dana (No Refund) dengan alasan apa pun setelah pembayaran terkonfirmasi.";
 var index_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "index",
 	__ssrInlineRender: true,
@@ -37,55 +38,97 @@ var index_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComp
 			{
 				id: "frontend",
 				label: "Kelola Tampilan Frontend (CMS)",
-				icon: "🎨"
+				icon: "🎨",
+				paths: ["/admin/frontend", "/frontend"]
 			},
 			{
 				id: "company",
 				label: "Master Profil PT & Logo",
-				icon: "🏢"
+				icon: "🏢",
+				paths: ["/admin/company", "/company"]
 			},
 			{
 				id: "tours",
 				label: "Master Paket Wisata",
-				icon: "🌴"
+				icon: "🌴",
+				paths: ["/admin/tours", "/tours"]
 			},
 			{
 				id: "price-history",
 				label: "Master Harga & Audit Riwayat",
-				icon: "💰"
+				icon: "💰",
+				paths: ["/admin/price-history", "/price-history"]
 			},
 			{
 				id: "promos",
 				label: "Master Promo & Kupon",
-				icon: "🎁"
+				icon: "🎁",
+				paths: ["/admin/promos", "/promos"]
 			},
 			{
 				id: "masters",
 				label: "Master Kategori, Destinasi & Durasi",
-				icon: "🏷️"
+				icon: "🏷️",
+				paths: [
+					"/admin/masters",
+					"/master",
+					"/master/categories",
+					"/master/destinations",
+					"/master/durations"
+				]
 			},
 			{
 				id: "statuses",
 				label: "Master Status & PPN",
-				icon: "🚦"
+				icon: "🚦",
+				paths: ["/admin/statuses", "/master/statuses"]
 			},
 			{
 				id: "bookings",
 				label: "Master Reservasi & Transaksi",
-				icon: "📋"
+				icon: "📋",
+				paths: ["/admin/bookings", "/bookings"]
+			},
+			{
+				id: "policies",
+				label: "Master Syarat, Refund & FAQ",
+				icon: "📜",
+				paths: ["/admin/policies", "/policies"]
 			},
 			{
 				id: "users",
 				label: "Master Pengguna & Admin",
-				icon: "👥"
+				icon: "👥",
+				paths: ["/admin/users", "/users"]
 			},
 			{
 				id: "roles",
 				label: "Master Role & Akses Menu",
-				icon: "🛡️"
+				icon: "🛡️",
+				paths: ["/admin/roles", "/roles-menus"]
 			}
 		];
 		const activeTab = ref("frontend");
+		const myMenusList = ref([]);
+		const myMenusLoaded = ref(false);
+		const isSuperAdmin = computed(() => {
+			const roleVal = currentAdmin.value?.role;
+			return (typeof roleVal === "string" ? roleVal : roleVal?.name) === "SUPER_ADMIN";
+		});
+		const flattenMenus = (items) => {
+			const result = [];
+			for (const item of items || []) {
+				result.push(item);
+				if (Array.isArray(item.children) && item.children.length > 0) result.push(...flattenMenus(item.children));
+			}
+			return result;
+		};
+		const visibleTabs = computed(() => {
+			if (isSuperAdmin.value) return tabs;
+			if (!myMenusLoaded.value) return [];
+			const allowedPaths = new Set(flattenMenus(myMenusList.value).map((m) => (m.path || "").toLowerCase()));
+			return tabs.filter((tab) => tab.paths.some((p) => allowedPaths.has(p.toLowerCase())));
+		});
 		const uploadingLogo = ref(false);
 		const uploadingLogoDark = ref(false);
 		const uploadingFavicon = ref(false);
@@ -190,6 +233,74 @@ var index_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComp
 		const taxesList = ref([]);
 		const masterSpotsList = ref([]);
 		const activeStatusCategory = ref("all");
+		const policySubTab = ref("terms");
+		const savingPolicies = ref(false);
+		const DEFAULT_TERMS_SECTIONS = [
+			{
+				title: "1. Ketentuan Umum Pemesanan",
+				content: "Dengan melakukan pemesanan paket tour atau layanan perjalanan di Trip Nusapenida Explore, pelanggan dianggap telah membaca, memahami, dan menyetujui seluruh Syarat & Ketentuan serta Refund Policy yang berlaku.\nPelanggan wajib mengisi data pemesan dengan benar (nama lengkap sesuai identitas, nomor WhatsApp aktif, dan alamat email yang valid)."
+			},
+			{
+				title: "2. Pembayaran & Konfirmasi",
+				content: "Pembayaran dilakukan secara online melalui metode pembayaran resmi yang tersedia di sistem checkout. Pemesanan dianggap sah dan slot perjalanan dikunci setelah pembayaran berstatus Lunas / Terbayar."
+			},
+			{
+				title: "3. Kebijakan Pengembalian Dana & Perubahan Jadwal",
+				content: "Seluruh paket wisata yang sudah dibeli dan dibayar tidak dapat dilakukan pengembalian dana (No Refund). Perubahan tanggal keberangkatan (Reschedule) masih dapat dilakukan dengan melakukan konfirmasi melalui email ke info@tripnusapenidaexplore.my.id."
+			},
+			{
+				title: "4. Jadwal Keberangkatan & Kedatangan",
+				content: "Peserta diharapkan tiba di titik kumpul (Dermaga Sanur / lokasi yang ditentukan) minimal 30–45 menit sebelum waktu keberangkatan untuk proses check-in tiket fast boat dan membawa identitas resmi serta kode booking."
+			},
+			{
+				title: "5. Kondisi Cuaca & Keadaan Kahar (Force Majeure)",
+				content: "Demi keselamatan peserta, kami berhak menyesuaikan rute atau menjadwalkan ulang keberangkatan apabila terjadi cuaca ekstrem atau penutupan pelabuhan resmi oleh otoritas syahbandar tanpa biaya tambahan."
+			}
+		];
+		const DEFAULT_REFUND_SECTIONS = [
+			{
+				title: "Kebijakan Perubahan Tanggal (Reschedule)",
+				content: "Perubahan tanggal keberangkatan masih dapat dilakukan dengan melakukan konfirmasi resmi ke email info@tripnusapenidaexplore.my.id dengan menyertakan Kode Booking, Nama Pemesan, tanggal keberangkatan awal, dan tanggal baru yang diinginkan (disarankan maksimal H-2 sebelum keberangkatan)."
+			},
+			{
+				title: "Kondisi Tidak Hadir (No-Show)",
+				content: "Apabila peserta tidak hadir pada tanggal dan jam keberangkatan tanpa konfirmasi perubahan tanggal sebelumnya ke email info@tripnusapenidaexplore.my.id, maka tiket/paket dianggap hangus dan tidak dapat di-refund maupun dijadwalkan ulang."
+			},
+			{
+				title: "Penutupan Pelabuhan / Cuaca Ekstrem",
+				content: "Apabila penyeberangan Sanur–Nusa Penida dibatalkan secara resmi oleh otoritas pelabuhan/syahbandar karena cuaca buruk, peserta dapat menjadwalkan ulang tanggal keberangkatan bersama tim kami tanpa biaya tambahan."
+			}
+		];
+		const DEFAULT_FAQ_ITEMS = [
+			{
+				q: "Apakah paket wisata yang sudah dibeli bisa di-refund (pengembalian dana)?",
+				a: "Tidak. Seluruh paket wisata atau tiket yang sudah dibeli dan dibayar tidak dapat dilakukan pengembalian dana (No Refund)."
+			},
+			{
+				q: "Bagaimana jika saya ingin mengubah tanggal keberangkatan (Reschedule)?",
+				a: "Perubahan tanggal keberangkatan masih dapat dilakukan dengan mengirimkan konfirmasi melalui email ke info@tripnusapenidaexplore.my.id beserta kode booking, nama pemesan, dan tanggal baru yang diinginkan (disarankan maksimal H-2 sebelum keberangkatan)."
+			},
+			{
+				q: "Bagaimana cara melakukan pemesanan paket tour di website ini?",
+				a: "Pilih paket wisata yang diinginkan di halaman utama, klik Pesan Sekarang, isi jumlah peserta dan tanggal keberangkatan beserta data kontak yang valid, lalu selesaikan pembayaran melalui metode pembayaran yang tersedia."
+			},
+			{
+				q: "Apakah tour ini bersifat private atau digabung dengan peserta lain?",
+				a: "Untuk paket Private Tour, kendaraan dan driver selama di Nusa Penida bersifat privat dan tidak digabung dengan grup peserta lain."
+			},
+			{
+				q: "Di mana titik kumpul (meeting point) keberangkatan ke Nusa Penida?",
+				a: "Titik kumpul keberangkatan fast boat berada di Pelabuhan Sanur, Bali. Detail jam check-in dan lokasi dermaga akan tercantum pada e-tiket setelah pembayaran terkonfirmasi."
+			},
+			{
+				q: "Bagaimana cara mengecek status pemesanan atau e-tiket saya?",
+				a: "Anda dapat menekan tombol \"Cek Booking\" di menu navigasi atas lalu memasukkan kode booking dan email / 4 digit terakhir no. HP Anda untuk melihat status pembayaran dan detail perjalanan."
+			}
+		];
+		const policyTermsList = ref(DEFAULT_TERMS_SECTIONS.map((i) => ({ ...i })));
+		const policyRefundHighlight = ref(DEFAULT_REFUND_HIGHLIGHT);
+		const policyRefundList = ref(DEFAULT_REFUND_SECTIONS.map((i) => ({ ...i })));
+		const policyFaqList = ref(DEFAULT_FAQ_ITEMS.map((i) => ({ ...i })));
 		const usersList = ref([]);
 		const rolesList = ref([]);
 		const isUsersLoading = ref(false);
@@ -730,11 +841,16 @@ var index_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComp
 				else _push(`<!---->`);
 				_push(`<span>${ssrInterpolate(loginLoading.value ? "Memverifikasi..." : "Masuk ke Master Panel")}</span></button></form></div></div>`);
 			} else {
-				_push(`<div class="space-y-6"><div class="bg-gradient-to-r from-teal-600 via-teal-700 to-cyan-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"><div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6"><div><div class="flex items-center gap-2 mb-2"><span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm"> 🏢 ${ssrInterpolate(company.value.legalName || company.value.companyName)}</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-semibold backdrop-blur-sm border border-emerald-400/30"> Sistem Aktif </span></div><h1 class="text-2xl sm:text-3xl font-black"> Maintenance Master &amp; Konfigurasi PT </h1><p class="text-teal-100 text-sm mt-1 max-w-2xl"> Kelola identitas resmi PT, logo, rekening bank penampung, paket wisata bahari, destinasi, dan seluruh transaksi reservasi pelanggan. </p></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/15"><div class="text-center px-2"><div class="text-xl font-black">${ssrInterpolate(toursList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Paket Tour</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(bookingsList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Booking</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(categoriesList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Kategori</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(usersList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">User</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(rolesList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Role</div></div></div></div></div><div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto pb-2 scrollbar-none"><!--[-->`);
-				ssrRenderList$2(tabs, (tab) => {
-					_push(`<button class="${ssrRenderClass([activeTab.value === tab.id ? "bg-teal-600 text-white font-bold shadow-md shadow-teal-500/25" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium", "px-4 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-2"])}"><span>${ssrInterpolate(tab.icon)}</span><span>${ssrInterpolate(tab.label)}</span></button>`);
-				});
-				_push(`<!--]--></div>`);
+				_push(`<div class="space-y-6"><div class="bg-gradient-to-r from-teal-600 via-teal-700 to-cyan-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"><div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6"><div><div class="flex items-center gap-2 mb-2"><span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm"> 🏢 ${ssrInterpolate(company.value.legalName || company.value.companyName)}</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-semibold backdrop-blur-sm border border-emerald-400/30"> Sistem Aktif </span></div><h1 class="text-2xl sm:text-3xl font-black"> Maintenance Master &amp; Konfigurasi PT </h1><p class="text-teal-100 text-sm mt-1 max-w-2xl"> Kelola identitas resmi PT, logo, rekening bank penampung, paket wisata bahari, destinasi, dan seluruh transaksi reservasi pelanggan. </p></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/15"><div class="text-center px-2"><div class="text-xl font-black">${ssrInterpolate(toursList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Paket Tour</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(bookingsList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Booking</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(categoriesList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Kategori</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(usersList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">User</div></div><div class="text-center px-2 border-l border-white/20"><div class="text-xl font-black">${ssrInterpolate(rolesList.value.length)}</div><div class="text-[10px] text-teal-200 uppercase font-semibold">Role</div></div></div></div></div>`);
+				if (visibleTabs.value.length > 0) {
+					_push(`<div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto pb-2 scrollbar-none"><!--[-->`);
+					ssrRenderList$2(visibleTabs.value, (tab) => {
+						_push(`<button class="${ssrRenderClass([activeTab.value === tab.id ? "bg-teal-600 text-white font-bold shadow-md shadow-teal-500/25" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium", "px-4 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-2"])}"><span>${ssrInterpolate(tab.icon)}</span><span>${ssrInterpolate(tab.label)}</span></button>`);
+					});
+					_push(`<!--]--></div>`);
+				} else _push(`<!---->`);
+				if (myMenusLoaded.value && visibleTabs.value.length === 0) _push(`<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 text-center space-y-2"><div class="text-3xl">🔒</div><h3 class="text-base font-bold text-slate-900 dark:text-white">Belum Ada Akses Menu untuk Role Anda</h3><p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto"> Akun Anda berhasil login, tetapi role Anda belum diberikan izin akses menu apa pun. Silakan minta Super Admin mengatur hak akses melalui <strong>Master Role &amp; Akses Menu</strong>. </p></div>`);
+				else _push(`<!---->`);
 				if (toastMessage.value) _push(`<div class="p-4 rounded-2xl bg-emerald-500 text-white font-medium text-xs sm:text-sm shadow-lg flex items-center justify-between animate-in fade-in"><div class="flex items-center gap-2"><span>✅</span><span>${ssrInterpolate(toastMessage.value)}</span></div><button class="opacity-80 hover:opacity-100 font-bold">✕</button></div>`);
 				else _push(`<!---->`);
 				if (activeTab.value === "company") {
@@ -1028,6 +1144,34 @@ Crystal Bay &amp; Gamat Bay" class="w-full px-3.5 py-2.5 rounded-xl border borde
 					}
 					_push(`<div class="pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2"><div> Menampilkan <span class="font-bold text-slate-900 dark:text-white">${ssrInterpolate(filteredUsersList.value.length)}</span> dari total <span class="font-bold text-slate-900 dark:text-white">${ssrInterpolate(usersList.value.length)}</span> pengguna </div></div></div></div>`);
 				} else _push(`<!---->`);
+				if (activeTab.value === "policies") {
+					_push(`<div class="space-y-6"><div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm"><div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800 gap-4 mb-6"><div><h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2"><span>📜</span><span>Master Syarat &amp; Ketentuan, Refund Policy &amp; FAQ</span></h2><p class="text-xs text-slate-500 dark:text-slate-400 mt-1"> Kelola isi halaman resmi <a href="/syarat-ketentuan" target="_blank" class="text-teal-600 dark:text-teal-400 underline">/syarat-ketentuan</a>, <a href="/refund-policy" target="_blank" class="text-teal-600 dark:text-teal-400 underline">/refund-policy</a>, dan <a href="/faq" target="_blank" class="text-teal-600 dark:text-teal-400 underline">/faq</a> secara dinamis. </p></div><button type="button"${ssrIncludeBooleanAttr(savingPolicies.value) ? " disabled" : ""} class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-teal-500/20 transition disabled:opacity-50 flex items-center gap-2 shrink-0 cursor-pointer">`);
+					if (savingPolicies.value) _push(`<span class="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full"></span>`);
+					else _push(`<!---->`);
+					_push(`<span>${ssrInterpolate(savingPolicies.value ? "Menyimpan..." : "💾 Simpan Semua Kebijakan & FAQ")}</span></button></div><div class="flex flex-wrap items-center gap-2 mb-6"><button type="button" class="${ssrRenderClass([policySubTab.value === "terms" ? "bg-teal-600 text-white font-bold shadow-sm" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold", "px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer"])}"> 📜 Syarat &amp; Ketentuan (${ssrInterpolate(policyTermsList.value.length)}) </button><button type="button" class="${ssrRenderClass([policySubTab.value === "refund" ? "bg-rose-600 text-white font-bold shadow-sm" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold", "px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer"])}"> 💳 Refund Policy (${ssrInterpolate(policyRefundList.value.length)}) </button><button type="button" class="${ssrRenderClass([policySubTab.value === "faq" ? "bg-blue-600 text-white font-bold shadow-sm" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold", "px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer"])}"> ❓ Master FAQ (${ssrInterpolate(policyFaqList.value.length)}) </button></div>`);
+					if (policySubTab.value === "terms") {
+						_push(`<div class="space-y-4"><div class="flex items-center justify-between"><p class="text-xs text-slate-500 dark:text-slate-400"> Atur daftar pasal/poin pada halaman <strong>/syarat-ketentuan</strong>. </p><button type="button" class="px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold transition cursor-pointer"> ➕ Tambah Pasal </button></div><!--[-->`);
+						ssrRenderList$2(policyTermsList.value, (sec, idx) => {
+							_push(`<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-extrabold text-teal-600 dark:text-teal-400">Pasal #${ssrInterpolate(idx + 1)}</span><button type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold cursor-pointer"> 🗑️ Hapus </button></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Judul Pasal</label><input${ssrRenderAttr("value", sec.title)} type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Contoh: 1. Ketentuan Umum Pemesanan"></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Isi Pasal (Pisahkan paragraf dengan Enter)</label><textarea rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Tuliskan isi syarat &amp; ketentuan...">${ssrInterpolate(sec.content)}</textarea></div></div>`);
+						});
+						_push(`<!--]--></div>`);
+					} else _push(`<!---->`);
+					if (policySubTab.value === "refund") {
+						_push(`<div class="space-y-4"><div class="p-4 sm:p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 space-y-2"><label class="block text-xs font-extrabold text-rose-800 dark:text-rose-300"> 🚨 Banner Utama Kebijakan Refund (Tampil Paling Atas di /refund-policy) </label><textarea rows="3" class="w-full px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Contoh: Paket yang sudah dibeli tidak dapat dilakukan pengembalian dana (No Refund)...">${ssrInterpolate(policyRefundHighlight.value)}</textarea></div><div class="flex items-center justify-between pt-2"><p class="text-xs text-slate-500 dark:text-slate-400"> Atur rincian pasal/poin pada halaman <strong>/refund-policy</strong>. </p><button type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold transition cursor-pointer"> ➕ Tambah Poin Refund </button></div><!--[-->`);
+						ssrRenderList$2(policyRefundList.value, (sec, idx) => {
+							_push(`<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-extrabold text-rose-600 dark:text-rose-400">Poin Refund #${ssrInterpolate(idx + 1)}</span><button type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold cursor-pointer"> 🗑️ Hapus </button></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Judul Poin</label><input${ssrRenderAttr("value", sec.title)} type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Contoh: Kebijakan Perubahan Tanggal (Reschedule)"></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Isi Penjelasan</label><textarea rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Tuliskan ketentuan refund / reschedule...">${ssrInterpolate(sec.content)}</textarea></div></div>`);
+						});
+						_push(`<!--]--></div>`);
+					} else _push(`<!---->`);
+					if (policySubTab.value === "faq") {
+						_push(`<div class="space-y-4"><div class="flex items-center justify-between"><p class="text-xs text-slate-500 dark:text-slate-400"> Atur daftar Pertanyaan &amp; Jawaban pada halaman <strong>/faq</strong>. </p><button type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold transition cursor-pointer"> ➕ Tambah Pertanyaan FAQ </button></div><!--[-->`);
+						ssrRenderList$2(policyFaqList.value, (faq, idx) => {
+							_push(`<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3"><div class="flex items-center justify-between gap-3"><span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">FAQ #${ssrInterpolate(idx + 1)}</span><button type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold cursor-pointer"> 🗑️ Hapus </button></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Pertanyaan</label><input${ssrRenderAttr("value", faq.q)} type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: Apakah paket wisata bisa di-refund?"></div><div><label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Jawaban</label><textarea rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Tuliskan jawaban lengkap...">${ssrInterpolate(faq.a)}</textarea></div></div>`);
+						});
+						_push(`<!--]--></div>`);
+					} else _push(`<!---->`);
+					_push(`</div></div>`);
+				} else _push(`<!---->`);
 				if (activeTab.value === "roles") {
 					_push(`<div class="space-y-6"><div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm"><div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800 gap-4 mb-6"><div><div class="flex items-center gap-2"><span class="text-2xl">🛡️</span><h2 class="text-lg font-bold text-slate-900 dark:text-white"> Master Role &amp; Hak Akses Menu </h2><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800">${ssrInterpolate(rolesList.value.length)} Role </span></div><p class="text-xs text-slate-500 dark:text-slate-400 mt-1"> Atur hak akses menu dinamis (Lihat, Tambah, Ubah, Hapus) untuk setiap role pengguna tanpa enum kodingan. </p></div><div class="flex items-center gap-3"><button${ssrIncludeBooleanAttr(isRolesLoading.value) ? " disabled" : ""} type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer" title="Segarkan Data"><span class="${ssrRenderClass({ "animate-spin": isRolesLoading.value })}">🔄</span><span class="hidden sm:inline">Segarkan</span></button><button type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-teal-500/20 transition flex items-center gap-2 cursor-pointer"><span>➕</span><span>Tambah Role Baru</span></button></div></div><div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-teal-500/10 via-cyan-500/10 to-blue-500/10 border border-teal-500/20 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-3"><span class="text-lg shrink-0">⚡</span><div><span class="font-bold text-teal-700 dark:text-teal-300">Arsitektur RBAC Dinamis (Anti-Enum):</span><span class="ml-1 text-slate-600 dark:text-slate-400"> Seluruh role dan hak akses menu disimpan secara dinamis di database (<span class="font-mono text-[11px] text-teal-600">roles</span>, <span class="font-mono text-[11px] text-teal-600">menus</span>, <span class="font-mono text-[11px] text-teal-600">role_menu_permissions</span>). Anda bebas menambah role kustom tanpa batasan enum di kode sumber. </span></div></div><div class="mb-6 relative max-w-md"><span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-sm"> 🔍 </span><input${ssrRenderAttr("value", roleSearchQuery.value)} type="text" placeholder="Cari kode role, nama tampilan, atau deskripsi..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50 transition"></div>`);
 					if (isRolesLoading.value) _push(`<div class="py-16 text-center text-slate-400"><div class="animate-spin inline-block w-8 h-8 border-4 border-teal-500 border-t-transparent rounded-full mb-3"></div><p class="text-xs">Memuat daftar role &amp; hak akses menu...</p></div>`);
@@ -1299,4 +1443,4 @@ index_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 var admin_default = index_vue_vue_type_script_setup_true_lang_default;
 
 export { admin_default as default };
-//# sourceMappingURL=admin-BSG82TTn.mjs.map
+//# sourceMappingURL=admin-cKVWI2Dn.mjs.map

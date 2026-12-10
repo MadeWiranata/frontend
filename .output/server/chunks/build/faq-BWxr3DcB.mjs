@@ -45,7 +45,7 @@ var faq_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		});
 		const brandName = computed(() => companyInfo.value?.brandName || companyInfo.value?.companyName || "Trip Nusapenida Explore");
 		const officialEmail = computed(() => companyInfo.value?.email || "info@tripnusapenidaexplore.my.id");
-		const faqItems = computed(() => [
+		const defaultFaqItems = computed(() => [
 			{
 				q: "Apakah paket wisata yang sudah dibeli bisa di-refund (pengembalian dana)?",
 				a: "Tidak. Seluruh paket wisata atau tiket yang sudah dibeli dan dibayar tidak dapat dilakukan pengembalian dana (No Refund)."
@@ -68,9 +68,17 @@ var faq_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			},
 			{
 				q: "Bagaimana cara mengecek status pemesanan atau e-tiket saya?",
-				a: "Anda dapat menekan tombol \"Cek Booking\" di menu navigasi atas lalu memasukkan kode booking Anda untuk melihat status pembayaran dan detail perjalanan."
+				a: "Anda dapat menekan tombol \"Cek Booking\" di menu navigasi atas lalu memasukkan kode booking serta email atau 4 digit terakhir no. HP Anda untuk melihat status pembayaran dan detail perjalanan."
 			}
 		]);
+		const faqItems = computed(() => {
+			const raw = companyInfo.value?.faqItems;
+			if (typeof raw === "string" && raw.trim()) try {
+				const parsed = JSON.parse(raw);
+				if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+			} catch {}
+			return defaultFaqItems.value;
+		});
 		useHead(() => ({
 			title: `FAQ - ${brandName.value}`,
 			meta: [{
@@ -105,7 +113,7 @@ var faq_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			}, _parent));
 			_push(`<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-xs font-bold uppercase tracking-wider mb-3 ml-3"><span>❓ Bantuan &amp; Informasi</span></div><h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white"> Frequently Asked Questions (FAQ) </h1><p class="mt-2 text-sm text-slate-600 dark:text-slate-400"> Pertanyaan yang paling sering diajukan seputar pemesanan paket wisata &amp; kebijakan di ${ssrInterpolate(brandName.value)}. </p></div><div class="space-y-3"><!--[-->`);
 			ssrRenderList$2(faqItems.value, (item, idx) => {
-				_push(`<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"><button type="button" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"><span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${ssrInterpolate(item.q)}</span><span class="text-teal-600 dark:text-teal-400 font-bold text-lg shrink-0">${ssrInterpolate(openIndex.value === idx ? "−" : "+")}</span></button><div class="px-6 pb-5 pt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800" style="${ssrRenderStyle(openIndex.value === idx ? null : { display: "none" })}">${ssrInterpolate(item.a)}</div></div>`);
+				_push(`<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"><button type="button" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"><span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${ssrInterpolate(item.q)}</span><span class="text-teal-600 dark:text-teal-400 font-bold text-lg shrink-0">${ssrInterpolate(openIndex.value === idx ? "−" : "+")}</span></button><div class="px-6 pb-5 pt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 whitespace-pre-line" style="${ssrRenderStyle(openIndex.value === idx ? null : { display: "none" })}">${ssrInterpolate(item.a)}</div></div>`);
 			});
 			_push(`<!--]--></div><div class="mt-10 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><div><h3 class="text-base font-bold text-slate-900 dark:text-white">Masih ada pertanyaan lain?</h3><p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"> Hubungi tim kami melalui email <a${ssrRenderAttr("href", `mailto:${officialEmail.value}`)} class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">${ssrInterpolate(officialEmail.value)}</a> atau WhatsApp resmi kami. </p></div><a${ssrRenderAttr("href", `mailto:${officialEmail.value}`)} class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"> Hubungi via Email </a></div></main>`);
 			_push(ssrRenderComponent(_component_FooterSection, { company: companyInfo.value }, null, _parent));
@@ -123,4 +131,4 @@ faq_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 var faq_default = faq_vue_vue_type_script_setup_true_lang_default;
 
 export { faq_default as default };
-//# sourceMappingURL=faq-C371jRm2.mjs.map
+//# sourceMappingURL=faq-BWxr3DcB.mjs.map

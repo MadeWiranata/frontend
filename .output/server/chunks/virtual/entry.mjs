@@ -957,12 +957,12 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-BSG82TTn.mjs')
+		component: () => import('../build/admin-cKVWI2Dn.mjs')
 	},
 	{
 		name: "faq",
 		path: "/faq",
-		component: () => import('../build/faq-C371jRm2.mjs')
+		component: () => import('../build/faq-BWxr3DcB.mjs')
 	},
 	{
 		name: "order-success",
@@ -972,12 +972,12 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "refund-policy",
 		path: "/refund-policy",
-		component: () => import('../build/refund-policy-UYTY4MTS.mjs')
+		component: () => import('../build/refund-policy-DzNB_M53.mjs')
 	},
 	{
 		name: "syarat-ketentuan",
 		path: "/syarat-ketentuan",
-		component: () => import('../build/syarat-ketentuan-DWUxGANy.mjs')
+		component: () => import('../build/syarat-ketentuan-95SnsJg3.mjs')
 	},
 	{
 		name: "index",
@@ -3051,6 +3051,16 @@ function useWisataApi() {
 			return [];
 		}
 	};
+	const getMyMenusAdmin = async () => {
+		try {
+			const res = await apiClient.get("/menus/my-menus", { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
+			const data = res.data?.data !== void 0 ? res.data.data : res.data;
+			return Array.isArray(data) ? data : data?.items || [];
+		} catch (err) {
+			console.warn("Gagal memuat menu akses user:", parseErrorMessage(err));
+			return [];
+		}
+	};
 	const getRoleMenuPermissionsAdmin = async (roleId) => {
 		try {
 			const res = await apiClient.get(`/menus/roles/${encodeURIComponent(roleId)}/permissions`, { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
@@ -3152,6 +3162,7 @@ function useWisataApi() {
 		updateRoleAdmin,
 		deleteRoleAdmin,
 		getAllMenusAdmin,
+		getMyMenusAdmin,
 		getRoleMenuPermissionsAdmin,
 		updateRoleMenuPermissionsAdmin,
 		uploadImage,
