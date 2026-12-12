@@ -957,32 +957,32 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "admin",
 		path: "/admin",
-		component: () => import('../build/admin-Bii_OUt7.mjs')
+		component: () => import('../build/admin-XB9zIajG.mjs')
 	},
 	{
 		name: "faq",
 		path: "/faq",
-		component: () => import('../build/faq-CekFEp5y.mjs')
+		component: () => import('../build/faq-Bs092Txm.mjs')
 	},
 	{
 		name: "order-success",
 		path: "/order-success",
-		component: () => import('../build/order-success-CdihjNwX.mjs')
+		component: () => import('../build/order-success-FeYoi4vb.mjs')
 	},
 	{
 		name: "refund-policy",
 		path: "/refund-policy",
-		component: () => import('../build/refund-policy-CoUt1TvD.mjs')
+		component: () => import('../build/refund-policy-CHp7ewxe.mjs')
 	},
 	{
 		name: "syarat-ketentuan",
 		path: "/syarat-ketentuan",
-		component: () => import('../build/syarat-ketentuan-Cd4qp4SM.mjs')
+		component: () => import('../build/syarat-ketentuan-96uO5s-f.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-iQ9XMCZB.mjs')
+		component: () => import('../build/pages-CieGAFB3.mjs')
 	}
 ];
 // node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -2480,6 +2480,13 @@ function useLanguage() {
 }
 // app/composables/useWisataApi.ts
 var globalRefreshPromise = null;
+var globalPublicGetCache = /* @__PURE__ */ new Map();
+var clearPublicClientCache = () => {
+	globalPublicGetCache.clear();
+};
+var loadMergedLocalBookings = () => {
+	return [];
+};
 var decodeJwtExpMs = (token) => {
 	if (!token || typeof token !== "string") return null;
 	const parts = token.split(".");
@@ -2499,7 +2506,9 @@ var isJwtExpired = (token, bufferSeconds = 30) => {
 	if (!expMs) return false;
 	return Date.now() + bufferSeconds * 1e3 >= expMs;
 };
-var broadcastSyncEvent = (action, payload) => {};
+var broadcastSyncEvent = (action, payload) => {
+	clearPublicClientCache();
+};
 var onSyncEvent = (callback) => {
 	return () => {};
 };
@@ -2678,14 +2687,17 @@ function useWisataApi() {
 	const apiError = ref(null);
 	const apiClient = axios.create({
 		baseURL: apiBase,
-		timeout: 1e4,
+		timeout: 15e3,
 		headers: {
 			"Content-Type": "application/json",
-			"Accept": "application/json",
-			"cf-turnstile-response": "1x00000000000000000000AA",
-			"x-turnstile-token": "1x00000000000000000000AA"
+			"Accept": "application/json"
 		}
 	});
+	const cachedPublicGet = async (cacheKey, fetcher, ttlMs = 3e4) => {
+		return fetcher().then((result) => {
+			return result;
+		}).finally(() => {});
+	};
 	apiClient.interceptors.request.use(async (reqConfig) => {
 		const reqUrl = String(reqConfig?.url || "");
 		const isAuthEndpoint = reqUrl.includes("/auth/login") || reqUrl.includes("/auth/refresh") || reqUrl.includes("/auth/logout") || reqUrl.includes("/auth/forgot-password") || reqUrl.includes("/auth/reset-password");
@@ -2732,19 +2744,22 @@ function useWisataApi() {
 		return err.message || "Terjadi kesalahan pada server API.";
 	};
 	const getTours = async (query = {}) => {
+		const params = {};
+		if (query.categoryId) params.categoryId = query.categoryId;
+		if (query.destinationId) params.destinationId = query.destinationId;
+		if (query.search) params.search = query.search;
+		const cacheKey = `tours:${JSON.stringify(params)}`;
 		try {
-			const params = { _t: Date.now() };
-			if (query.categoryId) params.categoryId = query.categoryId;
-			if (query.destinationId) params.destinationId = query.destinationId;
-			if (query.search) params.search = query.search;
-			const res = await apiClient.get("/tours", { params });
-			isOnline.value = true;
-			apiError.value = null;
-			let data = res.data?.data !== void 0 ? res.data.data : res.data;
-			let list = [];
-			if (Array.isArray(data)) list = data;
-			else if (data?.items && Array.isArray(data.items)) list = data.items;
-			return list;
+			return await cachedPublicGet(cacheKey, async () => {
+				const res = await apiClient.get("/tours", { params });
+				isOnline.value = true;
+				apiError.value = null;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				let list = [];
+				if (Array.isArray(data)) list = data;
+				else if (data?.items && Array.isArray(data.items)) list = data.items;
+				return list;
+			});
 		} catch (err) {
 			isOnline.value = false;
 			apiError.value = parseErrorMessage(err);
@@ -2753,40 +2768,48 @@ function useWisataApi() {
 	};
 	const getBestSellers = async () => {
 		try {
-			const res = await apiClient.get("/tours/best-sellers", { params: { _t: Date.now() } });
-			isOnline.value = true;
-			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			return Array.isArray(data) ? data : [];
+			return await cachedPublicGet("tours:best-sellers", async () => {
+				const res = await apiClient.get("/tours/best-sellers");
+				isOnline.value = true;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				return Array.isArray(data) ? data : [];
+			});
 		} catch (err) {
 			return [];
 		}
 	};
 	const getCategories = async () => {
 		try {
-			const res = await apiClient.get("/categories/active-list");
-			isOnline.value = true;
-			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			return Array.isArray(data) ? data : [];
+			return await cachedPublicGet("categories:active", async () => {
+				const res = await apiClient.get("/categories/active-list");
+				isOnline.value = true;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				return Array.isArray(data) ? data : [];
+			});
 		} catch (err) {
 			return [];
 		}
 	};
 	const getDestinations = async () => {
 		try {
-			const res = await apiClient.get("/destinations/active-list");
-			isOnline.value = true;
-			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			return Array.isArray(data) ? data : [];
+			return await cachedPublicGet("destinations:active", async () => {
+				const res = await apiClient.get("/destinations/active-list");
+				isOnline.value = true;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				return Array.isArray(data) ? data : [];
+			});
 		} catch (err) {
 			return [];
 		}
 	};
 	const getDurations = async () => {
 		try {
-			const res = await apiClient.get("/durations/active-list");
-			isOnline.value = true;
-			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			let list = Array.isArray(data) ? data : [];
+			const list = await cachedPublicGet("durations:active", async () => {
+				const res = await apiClient.get("/durations/active-list");
+				isOnline.value = true;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				return Array.isArray(data) ? data : [];
+			});
 			if (list.length > 0) return list;
 		} catch (_) {}
 		return [
@@ -2812,19 +2835,23 @@ function useWisataApi() {
 	};
 	const getTourBySlug = async (slug) => {
 		try {
-			const res = await apiClient.get(`/tours/slug/${slug}`);
-			isOnline.value = true;
-			return (res.data?.data !== void 0 ? res.data.data : res.data) || null;
+			return await cachedPublicGet(`tour:slug:${slug}`, async () => {
+				const res = await apiClient.get(`/tours/slug/${slug}`);
+				isOnline.value = true;
+				return (res.data?.data !== void 0 ? res.data.data : res.data) || null;
+			});
 		} catch (err) {
 			return null;
 		}
 	};
 	const getPromos = async () => {
 		try {
-			const res = await apiClient.get("/promos/active");
-			isOnline.value = true;
-			const data = res.data?.data !== void 0 ? res.data.data : res.data;
-			return Array.isArray(data) ? data : [];
+			return await cachedPublicGet("promos:active", async () => {
+				const res = await apiClient.get("/promos/active");
+				isOnline.value = true;
+				const data = res.data?.data !== void 0 ? res.data.data : res.data;
+				return Array.isArray(data) ? data : [];
+			});
 		} catch (err) {
 			return [];
 		}
@@ -2869,7 +2896,7 @@ function useWisataApi() {
 			if (d) {
 				if (!d.validUpTo) {
 					const created = d.createdAt ? new Date(d.createdAt).getTime() : Date.now();
-					d.validUpTo = new Date(created + 36e5).toISOString();
+					d.validUpTo = new Date(created + 72e5).toISOString();
 					d.expiryTime = d.validUpTo;
 				}
 				if (!d.checkoutUrl && d.ipaymu?.checkout_url) d.checkoutUrl = d.ipaymu.checkout_url;
@@ -2978,7 +3005,7 @@ function useWisataApi() {
 			throw new Error(parseErrorMessage(err) || "Gagal mendapatkan link pembayaran iPaymu.");
 		}
 	};
-	const getCompanyProfile = async () => {
+	const getCompanyProfile = async (opts) => {
 		const defaultProfile = {
 			companyName: "Trip Nusapenida Explore",
 			brandName: "Trip Nusapenida Explore",
@@ -3004,8 +3031,9 @@ function useWisataApi() {
 			tiktokUrl: "",
 			footerText: "© 2026 tripnusapenidaexplore. Seluruh hak cipta dilindungi undang-undang."
 		};
-		try {
-			const res = await apiClient.get("/company/profile");
+		const fetchProfile = async () => {
+			const reqConfig = opts?.ssrTimeoutMs ? { timeout: opts.ssrTimeoutMs } : void 0;
+			const res = await apiClient.get("/company/profile", reqConfig);
 			const data = res.data?.data !== void 0 ? res.data.data : res.data;
 			if (data && typeof data === "object") {
 				const merged = {
@@ -3015,13 +3043,23 @@ function useWisataApi() {
 				setEntityTranslationsFromProfile(merged);
 				return merged;
 			}
+			return defaultProfile;
+		};
+		try {
+			if (opts?.force) {
+				globalPublicGetCache.delete("company:profile");
+				return await fetchProfile();
+			}
+			return await cachedPublicGet("company:profile", fetchProfile, 45e3);
 		} catch (err) {}
 		return defaultProfile;
 	};
 	const updateCompanyProfile = async (dto) => {
 		try {
 			const res = await apiClient.put("/company/profile", dto, { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
-			return res.data?.data !== void 0 ? res.data.data : res.data;
+			const data = res.data?.data !== void 0 ? res.data.data : res.data;
+			clearPublicClientCache();
+			return data;
 		} catch (err) {
 			throw new Error(parseErrorMessage(err) || "Gagal menyimpan profil perusahaan ke server.");
 		}
@@ -3193,6 +3231,7 @@ function useWisataApi() {
 		} catch (err) {
 			console.warn("Backend price history API warning:", err?.message);
 		}
+		broadcastSyncEvent();
 		const targetTour = (await getTours()).find((t) => t.id === tourId) || DEFAULT_MASTER_TOURS[0];
 		return {
 			updatedTour: updatedTour || targetTour,
@@ -3333,7 +3372,9 @@ function useWisataApi() {
 	const createPromoAdmin = async (promo) => {
 		try {
 			const res = await apiClient.post("/promos", promo, { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
-			return res.data?.data !== void 0 ? res.data.data : res.data;
+			const result = res.data?.data !== void 0 ? res.data.data : res.data;
+			broadcastSyncEvent("PROMO_UPDATED", result);
+			return result;
 		} catch (err) {
 			throw new Error(parseErrorMessage(err));
 		}
@@ -3341,7 +3382,9 @@ function useWisataApi() {
 	const updatePromoAdmin = async (id, promo) => {
 		try {
 			const res = await apiClient.put(`/promos/${encodeURIComponent(id)}`, promo, { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
-			return res.data?.data !== void 0 ? res.data.data : res.data;
+			const result = res.data?.data !== void 0 ? res.data.data : res.data;
+			broadcastSyncEvent("PROMO_UPDATED", result);
+			return result;
 		} catch (err) {
 			throw new Error(parseErrorMessage(err));
 		}
@@ -3349,7 +3392,12 @@ function useWisataApi() {
 	const deletePromoAdmin = async (id) => {
 		try {
 			const res = await apiClient.delete(`/promos/${id}`, { headers: adminToken.value ? { Authorization: `Bearer ${adminToken.value}` } : {} });
-			return res.data?.data !== void 0 ? res.data.data : res.data;
+			const result = res.data?.data !== void 0 ? res.data.data : res.data;
+			broadcastSyncEvent("PROMO_UPDATED", {
+				id,
+				deleted: true
+			});
+			return result;
 		} catch (err) {
 			throw new Error(parseErrorMessage(err));
 		}
@@ -4042,8 +4090,8 @@ var _sfc_main$1 = {
 		const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
 		const description = _error.message || _error.toString();
 		const stack = void 0;
-		const _Error404 = defineAsyncComponent(() => import('../build/error-404-DsEMUUlu.mjs'));
-		const _Error = defineAsyncComponent(() => import('../build/error-500-BuvSNWUK.mjs'));
+		const _Error404 = defineAsyncComponent(() => import('../build/error-404-D5Kg1eWw.mjs'));
+		const _Error = defineAsyncComponent(() => import('../build/error-500-DNrG56_y.mjs'));
 		const ErrorTemplate = is404 ? _Error404 : _Error;
 		return (_ctx, _push, _parent, _attrs) => {
 			_push(ssrRenderComponent(unref(ErrorTemplate), mergeProps({
@@ -4142,5 +4190,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { useLanguage as a, useHead as b, useRoute$1 as c, appDiagnostics as d, useAsyncData as e, useRuntimeConfig as f, useRouter$1 as g, encodeRoutePath as h, isAbsoluteHref as i, isRootedPath as j, useNuxtApp as k, nuxtLinkDefaults as l, entry as m, navigateTo as n, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
+export { useLanguage as a, useHead as b, useRoute$1 as c, appDiagnostics as d, useAsyncData as e, useRuntimeConfig as f, useRouter$1 as g, encodeRoutePath as h, isAbsoluteHref as i, isRootedPath as j, useNuxtApp as k, loadMergedLocalBookings as l, nuxtLinkDefaults as m, navigateTo as n, entry as o, resolveRouteObject as r, sanitizeAnchorHref as s, tryUseNuxtApp as t, useWisataApi as u, vforBound as v };
 //# sourceMappingURL=entry.mjs.map
